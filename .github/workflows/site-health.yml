@@ -1,0 +1,58 @@
+name: Site Health Check
+
+# 巡检线上站点是否还在更新：Pages 部署成功 ≠ 内容新鲜。
+# 2026-11-07 到 2026-11-30 期间构建天天失败，但没人注意到站点已经停更 3 周，
+# 这个定时任务负责在停更超过 4 天时开 issue 提醒。
+
+on:
+  schedule:
+    - cron: '0 13 * * *'   # 每天 21:00 (Asia/Shanghai)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check published site freshness
+        id: check
+        continue-on-error: true
+        run: python scripts/check-site-freshness.py
+
+      - name: Open issue when the site is stale
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          QUERY="repo:${GITHUB_REPOSITORY} is:issue is:open in:title 站点停更"
+          COUNT=$(gh api --method GET search/issues -f q="$QUERY" --jq '.total_count')
+          if [ "${COUNT:-0}" -gt 0 ]; then
+            echo "an open issue already tracks this, skipping"
+            exit 0
+          fi
+          BODY=$(printf '%s\n' \
+            "自动巡检发现线上站点超过 4 天没有发布新内容。" \
+            "" \
+            "- 站点：https://ai-antiaging.github.io/antiaging-knowledge-base/" \
+            "- 部署工作流：https://github.com/${GITHUB_REPOSITORY}/actions/workflows/hugo.yml" \
+            "" \
+            "常见原因：内容 front matter 非法导致 \`hugo\` 构建失败，或部署步骤失败。")
+          gh issue create \
+            --title "站点停更：GitHub Pages 超过 4 天未发布新内容" \
+            --body "$BODY"
+
+      - name: Fail the run when the site is stale
+        if: steps.check.outcome == 'failure'
+        run: exit 1
