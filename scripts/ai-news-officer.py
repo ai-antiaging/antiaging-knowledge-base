@@ -1,469 +1,670 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-AI 新闻官 v2.1
-功能：每日自动发布抗衰老领域前沿研究解读
-升级：接入 DeepSeek API，生成有洞察力的研究摘要
+"""AI 新闻官 v3 —— 每日抗衰老研究精选
+
+相对 v2 的改动（针对实测问题）：
+1. 选题：不再「凑满 5 篇」。改为期刊分级精确匹配 + 衰老生物学信号打分，
+   够格才入选，宁少勿滥；跨天去重，同一 PMID 不重复出现。
+2. 期刊名单：v2 用子串匹配（"Nature" 命中 "Nature Communications"、
+   "Cell" 命中 "Stem Cells"、"Aging" 命中 "Aging & Mental Health"），
+   导致 15% 的内容是心理学/兽医/材料学论文。v3 用规范化全名精确匹配。
+3. 元数据：DOI 从 articleids 里取（v2 取 paper["doi"]，实测 100% 为空）；
+   同时记录文章类型（RCT/综述/动物实验），供读者判断证据强度。
+4. 摘要：v2 只取第一个 <AbstractText>，结构化摘要只剩 BACKGROUND。
+   v3 拼接全部段落并保留小标题。
+5. 输出：要求模型返回 JSON（v2 用「：」切分自然语言，实测 39% 条目
+   四段全是「详见原文」）。逐条校验，不合格的条目直接丢弃，
+   绝不用模板套话填充。
+6. 内容：每条给出中文标题、一句话结论、关键数据（含量效/样本量）、
+   机制、临床意义、局限性——而不是四段 100 字的泛泛而谈。
+
+用法：
+    python scripts/ai-news-officer.py                 # 正式生成
+    python scripts/ai-news-officer.py --dry-run       # 只跑选题，不写文件、不调 AI
+    python scripts/ai-news-officer.py --date 2026-11-30 --dry-run
 """
 
-import requests
+import argparse
 import json
-from datetime import datetime, timedelta
-from pathlib import Path
 import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta
 
-# API 端点
+# ---------------------------------------------------------------- 配置
+
 PUBMED_ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 PUBMED_ESUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 PUBMED_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-
-# DeepSeek API
-DS_API_KEY = os.environ.get("DS_API_KEY", "")
 DEEPSEEK_API_URL = "https://api.deepseek.com/v1/chat/completions"
+DS_API_KEY = os.environ.get("DS_API_KEY", "")
 
-# 输出目录
-CONTENT_DIR = Path(__file__).parent.parent / "content"
-DATA_DIR = Path(__file__).parent.parent / "data"
-NEWS_DIR = CONTENT_DIR / "news"
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CONTENT_DIR = os.path.join(ROOT, "content")
+NEWS_DIR = os.path.join(CONTENT_DIR, "news")
 
-# 高影响力期刊列表
-HIGH_IF_JOURNALS = [
-    "Nature", "Science", "Cell", "Cell Metabolism", "Nature Metabolism",
-    "Nature Aging", "Aging Cell", "Science Translational Medicine", "Nature Medicine",
-    "Lancet", "JAMA", "NEJM", "Cell Research", "Nature Communications",
-    "Aging", "GeroScience", "Mechanisms of Ageing and Development"
+MAX_ITEMS = int(os.environ.get("DIGEST_MAX_ITEMS", "5"))
+LOOKBACK_DAYS = int(os.environ.get("DIGEST_LOOKBACK_DAYS", "3"))
+MIN_SCORE = int(os.environ.get("DIGEST_MIN_SCORE", "26"))
+MAX_PER_JOURNAL = int(os.environ.get("DIGEST_MAX_PER_JOURNAL", "2"))
+MAX_CANDIDATES = int(os.environ.get("DIGEST_MAX_CANDIDATES", "220"))
+USER_AGENT = "akb-ai-news-officer/3.0"
+
+# 期刊分级：3=旗舰综合/顶刊，2=衰老与相关领域权威刊。
+# 键是规范化后的 PubMed 全名（小写、去掉结尾括号补充信息）。
+JOURNAL_TIERS = {
+    # --- 3: 旗舰 ---
+    "nature": 3, "science": 3, "cell": 3,
+    "nature medicine": 3, "nature aging": 3, "nature metabolism": 3,
+    "nature cell biology": 3, "nature genetics": 3, "nature biotechnology": 3,
+    "nature communications": 3, "nature reviews molecular cell biology": 3,
+    "nature reviews drug discovery": 3, "nature reviews endocrinology": 3,
+    "cell metabolism": 3, "cell stem cell": 3, "cell research": 3, "cell reports": 3,
+    "molecular cell": 3, "developmental cell": 3, "immunity": 3,
+    "science advances": 3, "science translational medicine": 3, "science immunology": 3,
+    "signal transduction and targeted therapy": 3,
+    "proceedings of the national academy of sciences of the united states of america": 3,
+    "pnas": 3, "elife": 3, "autophagy": 3, "genes & development": 3,
+    "journal of clinical investigation": 3, "nucleic acids research": 3,
+    "genome biology": 3, "embo journal": 3, "the embo journal": 3,
+    "cell death & differentiation": 3, "cell death and differentiation": 3,
+    "the lancet": 3, "lancet": 3, "the new england journal of medicine": 3,
+    "new england journal of medicine": 3, "jama": 3, "bmj": 3, "circulation": 3,
+    "gut": 3, "hepatology": 3, "annals of internal medicine": 3,
+    "trends in molecular medicine": 3, "trends in cell biology": 3,
+    "trends in endocrinology and metabolism": 3, "trends in pharmacological sciences": 3,
+    # --- 2: 衰老领域权威 / 高影响力专科 ---
+    "aging cell": 2, "aging (albany ny)": 2, "aging": 2,
+    "geroscience": 2, "biogerontology": 2, "npj aging": 2, "npj aging and mechanisms of disease": 2,
+    "ageing research reviews": 2, "mechanisms of ageing and development": 2,
+    "the journals of gerontology. series a, biological sciences and medical sciences": 2,
+    "journals of gerontology. series a, biological sciences and medical sciences": 2,
+    "journal of gerontology: series a": 2,
+    "journal of cachexia, sarcopenia and muscle": 2, "skeletal muscle": 2,
+    "stem cell reports": 2, "stem cells": 2, "stem cells translational medicine": 2,
+    "jci insight": 2, "diabetes": 2, "diabetologia": 2, "theranostics": 2,
+    "advanced science": 2, "acs nano": 2, "biomaterials": 2, "molecular metabolism": 2,
+    "american journal of clinical nutrition": 2, "clinical epigenetics": 2,
+    "the journal of physiology": 2, "physiological reviews": 2,
+    "circulation research": 2, "cardiovascular research": 2,
+    "the journals of gerontology. series b, psychological sciences and social sciences": 2,
+    "molecular psychiatry": 2, "alzheimer's & dementia": 2,
+    "the american journal of clinical nutrition": 2, "european heart journal": 2,
+    "age and ageing": 2, "journal of the american geriatrics society": 2,
+}
+
+# 衰老生物学信号词（标题权重更高）
+BIOLOGY_TERMS = [
+    "senescence", "senescent", "senolytic", "senolytics", "senomorphic",
+    "longevity", "healthspan", "health span", "lifespan", "life span",
+    "ageing", "aging", "age-related", "age related", "age-associated",
+    "age associated", "biological age", "epigenetic age", "epigenetic clock",
+    "dna methylation age", "nad+", "sirtuin", "sirt1", "mtor", "ampk",
+    "mitochondri", "mitophagy", "autophagy", "telomere", "telomerase",
+    "inflammaging", "reprogramming", "proteostasis", "glycation",
+    "sarcopenia", "frailty", "osteoporosis", "klotho", "foxo", "igf-1",
+    "rapamycin", "metformin", "caloric restriction", "calorie restriction",
+    "stem cell exhaustion", "immunosenescence", "youthful", "rejuvenation",
 ]
 
-# 核心关键词
-KEYWORDS = [
-    "aging", "longevity", "senescence", "NAD+", "senolytics",
-    "epigenetic clock", "mitophagy", "autophagy", "mTOR",
-    "sirtuins", "spermidine", "urolithin A", "stem cell",
-    "inflammaging", "telomere", "DNA methylation"
+# 明显不属于「抗衰老研究」的主题（用于剔除噪音）
+OFFTOPIC_TERMS = [
+    "attitude", "perception", "nursing home", "caregiver", "loneliness", "retirement",
+    "pension", "social media", "qualitative", "interview study", "survey",
+    "dementia care", "veterinary", "animal science", "food science", "dental",
+    "wastewater", "solar cell", "battery", "alloy", "nanoparticle synthesis",
+    "material aging", "atmospheric aging", "seed priming", "crop", "pollen",
 ]
 
+BAD_ARTICLE_TYPES = {
+    "comment", "editorial", "letter", "published erratum", "retraction of publication",
+    "retracted publication", "case reports", "news", "biography", "congress",
+}
+BAD_TITLE_PREFIX = re.compile(
+    r"^\s*(correction|corrigendum|erratum|retraction|retracted|comment on|reply to|"
+    r"response to|letter to|editorial|expression of concern)", re.I)
 
-def search_pubmed(keywords, days=1, max_results=15):
-    """搜索 PubMed 文献"""
-    date_from = (datetime.now() - timedelta(days=days)).strftime("%Y/%m/%d")
-    date_to = datetime.now().strftime("%Y/%m/%d")
-    
-    search_terms = " OR ".join(keywords)
-    query = f"({search_terms}) AND ({date_from}[Date - Publication] : {date_to}[Date - Publication])"
-    
-    params = {
-        "db": "pubmed",
-        "term": query,
-        "retmax": max_results * 2,
-        "sort": "pub+date",
-        "retmode": "json"
-    }
-    
-    try:
-        response = requests.get(PUBMED_ESEARCH, params=params, timeout=15)
-        response.raise_for_status()
-        data = response.json()
-        pmids = data.get("esearchresult", {}).get("idlist", [])
-        return pmids[:max_results]
-    except Exception as e:
-        print(f"PubMed 搜索失败：{e}")
-        return []
+TYPE_WEIGHT = {
+    "randomized controlled trial": 6, "clinical trial": 5, "meta-analysis": 6,
+    "systematic review": 4, "review": 1, "observational study": 3,
+}
 
 
-def get_pubmed_details(pmid_list):
-    """获取 PubMed 文献详细信息（含摘要）"""
-    if not pmid_list:
-        return []
-    
-    # 获取详细信息
-    params = {
-        "db": "pubmed",
-        "id": ",".join(pmid_list),
-        "retmode": "json"
-    }
-    
-    try:
-        response = requests.get(PUBMED_ESUMMARY, params=params, timeout=15)
-        response.raise_for_status()
-        data = response.json()
-        results = data.get("result", {})
-        
-        papers = []
-        for pmid in pmid_list:
-            if pmid in results:
-                paper = results[pmid]
-                papers.append({
-                    "pmid": pmid,
-                    "title": paper.get("title", ""),
-                    "journal": paper.get("fulljournalname", ""),
-                    "pubdate": paper.get("pubdate", ""),
-                    "doi": paper.get("doi", ""),
-                    "authors": paper.get("authors", []),
-                    "abstract": ""  # 稍后通过 efetch 获取
-                })
-        return papers
-    except Exception as e:
-        print(f"获取 PubMed 详情失败：{e}")
-        return []
+# ---------------------------------------------------------------- HTTP
+
+def http_json(url, params=None, method="GET", payload=None, timeout=60, attempts=3):
+    if params:
+        url = url + "?" + urllib.parse.urlencode(params)
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    if data:
+        headers["Content-Type"] = "application/json"
+    last = None
+    for attempt in range(attempts):
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", "replace")[:300]
+            if exc.code in (400, 401, 403, 404):
+                raise RuntimeError("HTTP %s: %s" % (exc.code, body))
+            last = exc
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+        time.sleep(2 * (attempt + 1))
+    raise RuntimeError("request failed: %s (%s)" % (url, last))
 
 
-def get_abstracts(pmid_list):
-    """通过 efetch 获取摘要"""
-    if not pmid_list:
-        return {}
-    
-    params = {
-        "db": "pubmed",
-        "id": ",".join(pmid_list),
-        "retmode": "xml"
-    }
-    
-    try:
-        response = requests.get(PUBMED_EFETCH, params=params, timeout=15)
-        response.raise_for_status()
-        # 简化的 XML 解析 - 提取摘要文本
-        content = response.text
-        abstracts = {}
-        
-        import xml.etree.ElementTree as ET
-        root = ET.fromstring(content)
-        
-        for article in root.findall('.//PubmedArticle'):
-            pmid_elem = article.find('.//PMID')
-            if pmid_elem is not None:
-                pmid = pmid_elem.text
-                abstract_elem = article.find('.//Abstract/AbstractText')
-                if abstract_elem is not None and abstract_elem.text:
-                    abstracts[pmid] = abstract_elem.text
-                else:
-                    abstracts[pmid] = ""
-        
-        return abstracts
-    except Exception as e:
-        print(f"获取摘要失败：{e}")
-        return {}
+def http_text(url, params=None, timeout=60, attempts=3):
+    if params:
+        url = url + "?" + urllib.parse.urlencode(params)
+    headers = {"User-Agent": USER_AGENT}
+    last = None
+    for attempt in range(attempts):
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8", "replace")
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError("request failed: %s (%s)" % (url, last))
 
 
-def filter_high_impact_papers(papers):
-    """筛选高影响力论文"""
-    high_impact = []
-    regular = []
-    
-    for paper in papers:
-        journal = paper.get("journal", "").lower()
-        is_high_impact = any(
-            hj.lower() in journal for hj in HIGH_IF_JOURNALS
-        )
-        if is_high_impact:
-            high_impact.append(paper)
-        else:
-            regular.append(paper)
-    
-    # 优先高影响力，补充普通论文
-    result = high_impact[:5]
-    remaining_slots = 5 - len(result)
-    if remaining_slots > 0:
-        result.extend(regular[:remaining_slots])
-    
-    return result
+# ---------------------------------------------------------------- PubMed
+
+def build_query(days):
+    d0 = (datetime.now() - timedelta(days=days)).strftime("%Y/%m/%d")
+    d1 = datetime.now().strftime("%Y/%m/%d")
+    topic = (
+        '("aging"[tiab] OR "ageing"[tiab] OR senescence[tiab] OR senescent[tiab] '
+        'OR longevity[tiab] OR healthspan[tiab] OR "lifespan"[tiab] OR "life span"[tiab] '
+        'OR "biological age"[tiab] OR "epigenetic clock"[tiab] OR senolytics[tiab] '
+        'OR "NAD+"[tiab] OR mitophagy[tiab] OR inflammaging[tiab] '
+        'OR "cellular senescence"[MeSH Terms] OR longevity[MeSH Terms] OR "aging"[MeSH Terms])'
+    )
+    filters = ('NOT (comment[pt] OR editorial[pt] OR letter[pt] OR "case reports"[pt] '
+               'OR "published erratum"[pt] OR "retraction of publication"[pt])')
+    return "%s AND (%s[Date - Publication] : %s[Date - Publication]) %s" % (topic, d0, d1, filters)
 
 
-def generate_ai_summary(paper):
-    """使用 DeepSeek API 生成研究摘要"""
+def pubmed_search(days, retmax):
+    res = http_json(PUBMED_ESEARCH, {
+        "db": "pubmed", "term": build_query(days), "retmax": retmax,
+        "sort": "pub+date", "retmode": "json",
+    })
+    return res.get("esearchresult", {}).get("idlist", [])
+
+
+def pubmed_details(pmids):
+    """esummary：期刊、日期、作者、DOI、文章类型。"""
+    out = {}
+    for i in range(0, len(pmids), 100):
+        chunk = pmids[i:i + 100]
+        res = http_json(PUBMED_ESUMMARY, {"db": "pubmed", "id": ",".join(chunk), "retmode": "json"})
+        result = res.get("result", {})
+        for pmid in chunk:
+            item = result.get(pmid)
+            if not item:
+                continue
+            doi = ""
+            for aid in item.get("articleids", []):
+                if aid.get("idtype") == "doi":
+                    doi = aid.get("value", "")
+                    break
+            journal = item.get("fulljournalname") or item.get("source", "")
+            out[pmid] = {
+                "pmid": pmid,
+                "title": (item.get("title") or "").strip(),
+                "journal": journal.strip(),
+                "pubdate": item.get("pubdate", ""),
+                "sortpubdate": item.get("sortpubdate", ""),
+                "doi": doi,
+                "authors": [a.get("name", "") for a in item.get("authors", []) if a.get("name")],
+                "pubtypes": [t.lower() for t in item.get("pubtype", [])],
+            }
+    return out
+
+
+def pubmed_abstracts(pmids):
+    """efetch：拼接全部摘要段落（保留 BACKGROUND/METHODS 等小标题）+ MeSH。"""
+    out = {}
+    for i in range(0, len(pmids), 50):
+        chunk = pmids[i:i + 50]
+        xml = http_text(PUBMED_EFETCH, {"db": "pubmed", "id": ",".join(chunk), "retmode": "xml"})
+        try:
+            root = ET.fromstring(xml)
+        except ET.ParseError:
+            continue
+        for art in root.findall(".//PubmedArticle"):
+            pmid_el = art.find(".//PMID")
+            if pmid_el is None or not pmid_el.text:
+                continue
+            pmid = pmid_el.text.strip()
+            parts = []
+            for seg in art.findall(".//Abstract/AbstractText"):
+                text = "".join(seg.itertext()).strip()
+                if not text:
+                    continue
+                label = (seg.get("Label") or "").strip()
+                parts.append("%s: %s" % (label, text) if label else text)
+            mesh = []
+            for mh in art.findall(".//MeshHeading/DescriptorName"):
+                if mh.text:
+                    mesh.append(mh.text.strip())
+            out[pmid] = {"abstract": "\n".join(parts), "mesh": mesh}
+    return out
+
+
+# ---------------------------------------------------------------- 选题
+
+def normalize_journal(name):
+    n = (name or "").lower().strip()
+    n = re.sub(r"\s*\([^)]*\)\s*$", "", n)      # 去掉结尾括号，如 "(New York, N.Y.)"
+    n = re.sub(r"\s*:\s*(official journal|an official).*$", "", n)
+    n = re.sub(r"\s+", " ", n).strip().rstrip(".")
+    return n
+
+
+def journal_tier(name):
+    norm = normalize_journal(name)
+    if norm in JOURNAL_TIERS:
+        return JOURNAL_TIERS[norm]
+    # 兼容 "The journals of gerontology. Series A, ..." 这类带前缀的写法
+    for key, tier in JOURNAL_TIERS.items():
+        if norm.startswith(key) or key.startswith(norm):
+            if abs(len(norm) - len(key)) <= 12:
+                return tier
+    return 0
+
+
+def term_hits(text, terms):
+    low = (text or "").lower()
+    return sum(1 for t in terms if t in low)
+
+
+def is_offtopic(text):
+    low = (text or "").lower()
+    return any(t in low for t in OFFTOPIC_TERMS)
+
+
+def score_candidate(paper):
+    """主题优先：标题必须出现衰老生物学概念，再按期刊层级加权。"""
+    tier = journal_tier(paper["journal"])
+    title_terms = matched_terms(paper["title"], BIOLOGY_TERMS)
+    abstract_terms = matched_terms(paper["abstract"], BIOLOGY_TERMS)
+    title_hits = min(3, len(title_terms))
+    abstract_hits = min(4, len(abstract_terms))
+    score = tier * 10 + title_hits * 3 + abstract_hits
+    for t in paper["pubtypes"]:
+        score += TYPE_WEIGHT.get(t, 0)
+    return tier, title_hits, abstract_hits, score, title_terms
+
+
+def matched_terms(text, terms):
+    low = (text or "").lower()
+    return [t.strip() for t in terms if t in low]
+
+
+def select_papers(day, limit=None, verbose=True):
+    limit = limit or MAX_ITEMS
+    pmids = pubmed_search(LOOKBACK_DAYS, MAX_CANDIDATES)
+    if verbose:
+        print("PubMed 候选：%d 条（回溯 %d 天）" % (len(pmids), LOOKBACK_DAYS))
+    details = pubmed_details(pmids)
+    abstracts = pubmed_abstracts(list(details.keys()))
+    known = already_published_pmids(day)
+
+    candidates, dropped = [], {"类型/标题": 0, "非目标期刊": 0, "无摘要": 0,
+                               "无关主题": 0, "非衰老主题": 0, "已发布": 0, "评分不足": 0}
+    for pmid, paper in details.items():
+        if pmid in known:
+            dropped["已发布"] += 1
+            continue
+        types = set(paper["pubtypes"])
+        if types & BAD_ARTICLE_TYPES or BAD_TITLE_PREFIX.match(paper["title"]):
+            dropped["类型/标题"] += 1
+            continue
+        tier = journal_tier(paper["journal"])
+        if tier == 0:
+            dropped["非目标期刊"] += 1
+            continue
+        info = abstracts.get(pmid, {"abstract": "", "mesh": []})
+        paper["abstract"] = info["abstract"]
+        paper["mesh"] = info["mesh"]
+        if len(paper["abstract"]) < 120:
+            dropped["无摘要"] += 1
+            continue
+        if is_offtopic(paper["title"]) or is_offtopic(paper["abstract"][:400]):
+            dropped["无关主题"] += 1
+            continue
+        tier, title_hits, abstract_hits, score, title_terms = score_candidate(paper)
+        # 硬门槛：标题谈衰老/长寿/衰老细胞；顶刊（T3）允许摘要里信号足够强时豁免
+        if title_hits == 0 and not (tier == 3 and abstract_hits >= 3):
+            dropped["非衰老主题"] += 1
+            continue
+        paper.update({"tier": tier, "title_hits": title_hits,
+                      "abstract_hits": abstract_hits, "score": score,
+                      "title_terms": title_terms})
+        if score < MIN_SCORE:
+            dropped["评分不足"] += 1
+            continue
+        candidates.append(paper)
+
+    candidates.sort(key=lambda p: (-p["score"], p.get("sortpubdate", "")), reverse=False)
+    selected = enforce_journal_diversity(candidates, limit)
+    if verbose:
+        print("筛除统计：%s" % dropped)
+        print("入选 %d 篇（阈值 score>=%d，同刊最多 %d 篇）" % (len(selected), MIN_SCORE, MAX_PER_JOURNAL))
+        for p in selected:
+            print("  [T%d s=%d] %-38s | %s" % (p["tier"], p["score"], p["journal"][:38], p["title"][:66]))
+            print("        命中主题词：%s" % "、".join(p["title_terms"][:5]))
+    return selected
+
+
+def enforce_journal_diversity(candidates, limit):
+    """同一期刊最多 MAX_PER_JOURNAL 篇，避免一份快讯被单一刊物占满。"""
+    picked, per_journal = [], {}
+    for paper in candidates:
+        key = normalize_journal(paper["journal"])
+        if per_journal.get(key, 0) >= MAX_PER_JOURNAL:
+            continue
+        picked.append(paper)
+        per_journal[key] = per_journal.get(key, 0) + 1
+        if len(picked) >= limit:
+            break
+    return picked
+
+
+def already_published_pmids(day):
+    """之前快讯里出现过的 PMID（排除今天的文件，便于重跑覆盖当天）。"""
+    known = set()
+    if not os.path.isdir(NEWS_DIR):
+        return known
+    today_file = "daily-digest-%s.md" % day
+    for name in os.listdir(NEWS_DIR):
+        if not name.startswith("daily-digest-") or not name.endswith(".md"):
+            continue
+        if name == today_file:
+            continue
+        try:
+            with open(os.path.join(NEWS_DIR, name), encoding="utf-8") as fh:
+                known.update(re.findall(r"pubmed\.ncbi\.nlm\.nih\.gov/(\d+)/", fh.read()))
+        except OSError:
+            continue
+    return known
+
+
+# ---------------------------------------------------------------- AI 摘要
+
+SYSTEM_PROMPT = """你是抗衰老领域的资深科学编辑，为科研人员和健康从业者写每日研究简报。
+只依据给定的标题和摘要作答，禁止引入摘要之外的信息；摘要没给的数字就写“摘要未报告”。
+输出必须是合法 JSON，字段如下（全部中文，除 title_en）：
+{
+  "title_zh": "忠实、专业的中文标题（不要机翻腔，不要加书名号）",
+  "one_liner": "一句话结论，<=45字，尽量含关键定量结果",
+  "evidence_type": "人体RCT / 人体队列 / 人体观察 / 动物实验 / 细胞实验 / 综述",
+  "model_sample": "研究对象与样本量，如 小鼠 n=60、人群 n=12,345；摘要未报告则写未报告",
+  "key_findings": ["2-3 条关键结果，每条 <=50 字，必须带效应量/P值/剂量/时长等具体数字"],
+  "mechanism": "机制解读，60-120字，说清因果链而非罗列名词",
+  "clinical": "临床或干预意义，60-120字；没有人体数据时要明确说明",
+  "limitations": "研究局限，40-80字（样本、模型、随访、混杂等，至少写一条）",
+  "confidence": "高 / 中 / 低（证据强度自评）"
+}
+不要输出 Markdown 代码块，不要输出除 JSON 以外的任何字符。"""
+
+
+def ai_summarize(paper):
     if not DS_API_KEY:
-        print("⚠️  DS_API_KEY 未设置，使用模板摘要")
-        return generate_fallback_summary(paper)
-    
-    title = paper.get("title", "")
-    abstract = paper.get("abstract", "")
-    journal = paper.get("journal", "")
-    
-    if not abstract:
-        print(f"  ⚠️  PMID {paper['pmid']} 无摘要，使用模板")
-        return generate_fallback_summary(paper)
-    
-    prompt = f"""你是一位抗衰老领域的资深科学编辑。请基于以下论文信息，生成一份面向科研人员和健康领域从业者的研究简报。
-
-论文标题：{title}
-期刊：{journal}
-摘要：{abstract}
-
-请用中文生成以下四个部分（每个部分2-3句话，简洁有力）：
-
-1. **研究亮点**：这项研究最核心的发现是什么？为什么重要？
-2. **关键发现**：具体实验结果或数据是什么？
-3. **方法创新**：研究采用了什么新技术或新方法？
-4. **临床意义**：这项发现对未来抗衰老干预或临床实践有什么启示？
-
-要求：
-- 语言专业但不晦涩，适合有生物学背景的非领域专家阅读
-- 避免过度解读，严格基于摘要内容
-- 每个部分控制在 100 字以内
-- 使用 Markdown 格式输出
-
-输出格式：
-研究亮点：...
-关键发现：...
-方法创新：...
-临床意义：...
-"""
-    
+        return None
+    user_prompt = (
+        "期刊：%s\n发表日期：%s\n文章类型：%s\n标题：%s\n摘要：\n%s\n\n"
+        "请按系统要求输出 JSON。"
+        % (paper["journal"], paper.get("pubdate", ""), ", ".join(paper["pubtypes"]) or "未标注",
+           paper["title"], paper["abstract"][:6000])
+    )
     try:
-        response = requests.post(
-            DEEPSEEK_API_URL,
-            headers={
-                "Authorization": f"Bearer {DS_API_KEY}",
-                "Content-Type": "application/json"
-            },
-            json={
-                "model": "deepseek-chat",
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.3,
-                "max_tokens": 800
-            },
-            timeout=30
-        )
-        response.raise_for_status()
-        data = response.json()
-        content = data["choices"][0]["message"]["content"]
-        
-        # 解析返回的内容
-        return parse_ai_response(content, paper)
-        
-    except Exception as e:
-        print(f"  ✗ DeepSeek API 调用失败：{e}")
-        return generate_fallback_summary(paper)
+        res = http_json(DEEPSEEK_API_URL, method="POST", timeout=120, attempts=2, payload={
+            "model": "deepseek-chat",
+            "messages": [{"role": "system", "content": SYSTEM_PROMPT},
+                         {"role": "user", "content": user_prompt}],
+            "response_format": {"type": "json_object"},
+            "temperature": 0.2,
+            "max_tokens": 1400,
+        })
+        content = res["choices"][0]["message"]["content"].strip()
+        content = re.sub(r"^```(?:json)?|```$", "", content, flags=re.M).strip()
+        data = json.loads(content)
+    except Exception as exc:  # noqa: BLE001
+        print("  ! AI 摘要失败（PMID %s）：%s" % (paper["pmid"], exc))
+        return None
+    return validate_summary(data)
 
 
-def parse_ai_response(content, paper):
-    """解析 Kimi API 返回的内容"""
-    summary = {
-        "highlights": "",
-        "findings": "",
-        "methods": "",
-        "clinical_relevance": ""
-    }
-    
-    lines = content.split('\n')
-    current_key = None
-    
-    for line in lines:
-        line = line.strip()
-        if line.startswith('研究亮点'):
-            current_key = "highlights"
-            summary["highlights"] = line.split('：', 1)[1].strip() if '：' in line else ""
-        elif line.startswith('关键发现'):
-            current_key = "findings"
-            summary["findings"] = line.split('：', 1)[1].strip() if '：' in line else ""
-        elif line.startswith('方法创新'):
-            current_key = "methods"
-            summary["methods"] = line.split('：', 1)[1].strip() if '：' in line else ""
-        elif line.startswith('临床意义'):
-            current_key = "clinical_relevance"
-            summary["clinical_relevance"] = line.split('：', 1)[1].strip() if '：' in line else ""
-        elif current_key and line and not line.startswith('#'):
-            summary[current_key] += " " + line
-    
-    # 清理
-    for key in summary:
-        summary[key] = summary[key].strip()
-        if not summary[key]:
-            summary[key] = "详见原文"
-    
-    return summary
-
-
-def generate_fallback_summary(paper):
-    """生成模板摘要（API 不可用时 fallback）"""
-    journal = paper.get("journal", "知名期刊")
-    title = paper.get("title", "")
-    
+def validate_summary(data):
+    if not isinstance(data, dict):
+        return None
+    text_fields = ("title_zh", "one_liner", "evidence_type", "model_sample",
+                   "mechanism", "clinical", "limitations")
+    for key in text_fields:
+        if not isinstance(data.get(key), str) or len(data[key].strip()) < 4:
+            return None
+    findings = data.get("key_findings")
+    if not isinstance(findings, list) or not findings:
+        return None
+    findings = [str(f).strip() for f in findings if str(f).strip()]
+    if not findings:
+        return None
+    # 占位词说明模型没干活，宁可丢弃
+    if data["one_liner"].strip() in ("详见原文", "摘要未报告", "无"):
+        return None
     return {
-        "highlights": f"本研究发表于 {journal}，聚焦抗衰老领域前沿问题。",
-        "findings": f"研究探索了 {title[:80]}... 的相关机制。",
-        "methods": "采用分子生物学、细胞实验或临床队列研究方法。",
-        "clinical_relevance": "研究成果为理解衰老机制和开发抗衰老干预策略提供新见解。"
+        "title_zh": data["title_zh"].strip(),
+        "one_liner": data["one_liner"].strip(),
+        "evidence_type": data["evidence_type"].strip(),
+        "model_sample": data["model_sample"].strip(),
+        "key_findings": findings[:3],
+        "mechanism": data["mechanism"].strip(),
+        "clinical": data["clinical"].strip(),
+        "limitations": data["limitations"].strip(),
+        "confidence": str(data.get("confidence", "未评估")).strip(),
     }
 
 
-def generate_daily_digest(papers):
-    """生成每日快讯"""
-    today = datetime.now().strftime("%Y-%m-%d")
-    
-    content = f"""---
-title: "每日快讯 · {today}"
-date: {today}
-description: "抗衰老领域最新研究进展速递"
-draft: false
-type: "daily-digest"
----
+# ---------------------------------------------------------------- 输出
 
-# 📰 每日快讯 · {today}
+TYPE_LABEL = {
+    "randomized controlled trial": "随机对照试验", "clinical trial": "临床试验",
+    "meta-analysis": "Meta 分析", "systematic review": "系统综述",
+    "review": "综述", "observational study": "观察性研究",
+}
+TIER_LABEL = {3: "旗舰刊", 2: "领域权威"}
 
-> **AI 生成摘要** · 过去 24 小时高影响力研究 · PubMed 精选
 
----
+def article_type(paper):
+    labels = [TYPE_LABEL[t] for t in paper["pubtypes"] if t in TYPE_LABEL]
+    return " / ".join(dict.fromkeys(labels)) if labels else "研究论文"
 
-"""
-    
-    for i, paper in enumerate(papers, 1):
-        # 生成 AI 摘要
-        print(f"  正在生成研究 {i} 的 AI 摘要...")
-        summary = generate_ai_summary(paper)
-        
-        # 作者信息
+
+def render_digest(day, items, dropped_note=""):
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+    body = []
+    for i, (paper, summary) in enumerate(items, 1):
         authors = paper.get("authors", [])
-        author_str = ""
-        if authors:
-            first_author = authors[0].get("name", "") if isinstance(authors[0], dict) else str(authors[0])
-            author_str = f"**第一作者**: {first_author} 等 | "
-        
-        content += f"""## 研究 {i}: {paper['title']}
+        author_str = "、".join(authors[:2]) + (" 等" if len(authors) > 2 else "") if authors else "未标注"
+        doi = paper.get("doi", "")
+        doi_md = "[%s](https://doi.org/%s)" % (doi, doi) if doi else "未提供"
+        lines = [
+            "## %d. %s" % (i, summary["title_zh"]),
+            "",
+            "> %s" % paper["title"],
+            "",
+            "| 期刊 | 类型 | 发表日期 | 证据强度 |",
+            "|------|------|----------|----------|",
+            "| %s（%s） | %s | %s | %s |" % (
+                paper["journal"], TIER_LABEL.get(paper["tier"], "-"),
+                article_type(paper), paper.get("pubdate", "-"), summary["confidence"]),
+            "",
+            "**一句话结论**：%s" % summary["one_liner"],
+            "",
+            "**研究对象**：%s" % summary["model_sample"],
+            "",
+            "**关键数据**",
+            "",
+        ]
+        lines += ["- %s" % f for f in summary["key_findings"]]
+        lines += [
+            "",
+            "**机制解读**：%s" % summary["mechanism"],
+            "",
+            "**临床 / 干预意义**：%s" % summary["clinical"],
+            "",
+            "**局限**：%s" % summary["limitations"],
+            "",
+            "**原文**：[PMID %s](https://pubmed.ncbi.nlm.nih.gov/%s/) · **DOI**：%s · **作者**：%s" % (
+                paper["pmid"], paper["pmid"], doi_md, author_str),
+            "",
+            "---",
+            "",
+        ]
+        body.append("\n".join(lines))
 
-**期刊**: {paper['journal']}  
-**发表日期**: {paper['pubdate']}  
-{author_str}**PMID**: [{paper['pmid']}](https://pubmed.ncbi.nlm.nih.gov/{paper['pmid']}/)  
-**DOI**: [{paper.get('doi', 'N/A')}](https://doi.org/{paper.get('doi', '')})
-
-### 🌟 研究亮点
-
-{summary['highlights']}
-
-### 🔬 关键发现
-
-{summary['findings']}
-
-### 🧪 方法简介
-
-{summary['methods']}
-
-### 🏥 临床相关性
-
-{summary['clinical_relevance']}
-
----
-
-"""
-    
-    content += f"""
-**数据来源**: PubMed E-utilities  
-**筛选标准**: 高影响力期刊优先 · 过去 24 小时 · 衰老相关研究  
-**生成时间**: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}  
-**摘要生成**: {'DeepSeek AI' if DS_API_KEY else '模板模式（DeepSeek API 未配置）'}
-
----
-
-[← 返回首页](/) | [查看更多快讯](/news/)
-"""
-    
-    return content
-
-
-def save_daily_digest(content):
-    """保存每日快讯"""
-    today = datetime.now().strftime("%Y-%m-%d")
-    filename = f"daily-digest-{today}.md"
-    
-    NEWS_DIR.mkdir(parents=True, exist_ok=True)
-    filepath = NEWS_DIR / filename
-    
-    with open(filepath, 'w', encoding='utf-8') as f:
-        f.write(content)
-    
-    print(f"✅ 已保存每日快讯：{filepath}")
-    return filepath
+    head = [
+        "---",
+        'title: "每日快讯 · %s"' % day,
+        "date: %s" % day,
+        'description: "抗衰老领域最新研究精选：%d 篇，含关键数据与机制解读"' % len(items),
+        "draft: false",
+        'type: "daily-digest"',
+        "---",
+        "",
+        "# 📰 每日快讯 · %s" % day,
+        "",
+        "> **今日精选 %d 篇** · 期刊分级筛选（旗舰刊 / 领域权威）· 跨天去重 · AI 结构化解读" % len(items),
+        "",
+        "---",
+        "",
+    ]
+    tail = [
+        "",
+        "**筛选口径**：PubMed 近 %d 天新发表 · 期刊白名单（Nature/Science/Cell 系与衰老领域权威刊）"
+        " · 衰老生物学主题信号打分 · 排除勘误、评论、病例报告与已收录文献。" % LOOKBACK_DAYS,
+        "",
+        "**入选标准**：宁可少而精——当天没有够格的研究就只发少量条目，不做定额填充。",
+        "",
+        "**生成时间**：%s · **摘要模型**：DeepSeek" % stamp,
+        "",
+        "---",
+        "",
+        "[← 返回首页](/antiaging-knowledge-base/) | [查看更多快讯](/antiaging-knowledge-base/news/)",
+        "",
+    ]
+    if dropped_note:
+        tail.insert(0, dropped_note + "\n")
+    return "\n".join(head) + "\n".join(body) + "\n".join(tail)
 
 
 def update_news_index():
-    """更新 news 索引页"""
-    index_file = NEWS_DIR / "_index.md"
-    
-    # 获取所有快讯文件
-    digest_files = sorted(NEWS_DIR.glob("daily-digest-*.md"), reverse=True)
-    
-    content = """---
-title: "AI 新闻官"
-description: "每日自动生成的抗衰老研究快讯"
----
+    index_file = os.path.join(NEWS_DIR, "_index.md")
+    files = sorted([f for f in os.listdir(NEWS_DIR)
+                    if f.startswith("daily-digest-") and f.endswith(".md")], reverse=True)
+    lines = [
+        "---",
+        'title: "AI 新闻官"',
+        'description: "每日自动生成的抗衰老研究精选"',
+        "---",
+        "",
+        "# 📰 AI 新闻官",
+        "",
+        "> **自动化专栏** · 每日 08:00 更新 · 期刊分级筛选 + 结构化解读",
+        "",
+        "---",
+        "",
+        "## 最新快讯",
+        "",
+    ]
+    for f in files[:30]:
+        date_str = f[len("daily-digest-"):-3]
+        lines.append("- [%s](/antiaging-knowledge-base/news/%s/)" % (date_str, f[:-3]))
+    lines += [
+        "",
+        "---",
+        "",
+        "## 关于 AI 新闻官",
+        "",
+        "AI 新闻官每日自动：",
+        "1. 从 PubMed 拉取近期衰老生物学文献",
+        "2. 按期刊分级与主题信号筛选（不够格的不入选）",
+        "3. 用 AI 生成结构化中文解读（关键数据 / 机制 / 临床意义 / 局限）",
+        "4. 自动发布并触发站点更新",
+        "",
+        "**数据源**：PubMed | **更新频率**：每日 08:00 (UTC+8)",
+        "",
+        "---",
+        "",
+        "*自动生成 · 最后更新：%s*" % datetime.now().strftime("%Y-%m-%d"),
+        "",
+    ]
+    with open(index_file, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines))
+    print("已更新索引页：%s" % index_file)
 
-# 📰 AI 新闻官
 
-> **自动化专栏** · 每日 08:00 更新 · 精选高影响力抗衰老研究
+# ---------------------------------------------------------------- 主流程
 
----
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true", help="只选题，不调用 AI、不写文件")
+    parser.add_argument("--date", default=None, help="指定日期 YYYY-MM-DD（默认今天）")
+    args = parser.parse_args()
+    day = args.date or datetime.now().strftime("%Y-%m-%d")
 
-## 最新快讯
+    print("=" * 64)
+    print("AI 新闻官 v3 · %s" % day)
+    print("DeepSeek: %s" % ("已配置" if DS_API_KEY else "未配置（只做选题，不产出内容）"))
+    print("=" * 64)
 
-"""
-    
-    for digest_file in digest_files[:30]:  # 显示最近30篇
-        date_str = digest_file.stem.replace("daily-digest-", "")
-        content += f"- [{date_str}](/news/{digest_file.stem}/)\n"
-    
-    content += """
----
+    selected = select_papers(day)
+    if not selected:
+        print("今天没有够格的研究入选——按「宁少勿滥」原则不生成快讯。")
+        return 0
 
-## 关于 AI 新闻官
+    if args.dry_run:
+        print("\n[dry-run] 不调用 AI、不写文件。")
+        return 0
 
-AI 新闻官每日自动：
-1. 搜索 PubMed 最新抗衰老文献
-2. 筛选高影响力期刊论文
-3. 使用 AI 生成中文研究摘要
-4. 自动发布到本网站
+    if not DS_API_KEY:
+        print("缺少 DS_API_KEY，无法生成摘要，退出（避免发布空壳内容）。")
+        return 1
 
-**数据源**: PubMed | **更新频率**: 每日 08:00 (UTC+8)
+    items = []
+    for i, paper in enumerate(selected, 1):
+        print("  [%d/%d] 摘要 PMID %s ..." % (i, len(selected), paper["pmid"]))
+        summary = ai_summarize(paper)
+        if summary:
+            items.append((paper, summary))
+        else:
+            print("      跳过（摘要不合格）")
+    if not items:
+        print("所有条目摘要生成失败，退出以避免发布空壳内容。")
+        return 1
 
----
-
-*自动生成 · 最后更新：""" + datetime.now().strftime("%Y-%m-%d") + "*\n"
-    
-    index_file.write_text(content, encoding='utf-8')
-    print(f"✅ 已更新索引页：{index_file}")
-
-
-def run_daily_task():
-    """执行每日任务"""
-    print("=" * 60)
-    print("AI 新闻官 v2.1 - 每日任务")
-    print(f"DeepSeek API: {'已配置 ✅' if DS_API_KEY else '未配置 ⚠️（将使用模板摘要）'}")
-    print("=" * 60)
-    
-    # 搜索 PubMed
-    print("正在搜索 PubMed 文献...")
-    pmids = search_pubmed(KEYWORDS, days=1, max_results=15)
-    print(f"找到 {len(pmids)} 篇文献")
-    
-    if not pmids:
-        print("⚠️  未找到文献，跳过今日更新")
-        return
-    
-    # 获取详细信息
-    print("正在获取文献详情...")
-    papers = get_pubmed_details(pmids)
-    
-    # 获取摘要
-    print("正在获取摘要...")
-    abstracts = get_abstracts(pmids)
-    for paper in papers:
-        paper["abstract"] = abstracts.get(paper["pmid"], "")
-    
-    # 筛选高影响力论文
-    print("正在筛选高影响力论文...")
-    selected_papers = filter_high_impact_papers(papers)
-    print(f"精选 {len(selected_papers)} 篇论文")
-    
-    # 生成每日快讯
-    print("正在生成每日快讯...")
-    digest_content = generate_daily_digest(selected_papers)
-    save_daily_digest(digest_content)
-    
-    # 更新索引
+    content = render_digest(day, items)
+    path = os.path.join(NEWS_DIR, "daily-digest-%s.md" % day)
+    os.makedirs(NEWS_DIR, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(content)
+    print("已写入：%s（%d 篇）" % (path, len(items)))
     update_news_index()
-    
-    print("=" * 60)
-    print("每日任务完成！")
-    print("=" * 60)
+    print("完成。")
+    return 0
 
 
 if __name__ == "__main__":
-    run_daily_task()
+    sys.exit(main())
