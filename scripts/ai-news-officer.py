@@ -468,11 +468,12 @@ def validate_summary(data):
     if not isinstance(data, dict):
         print("      ! 校验失败：顶层不是对象（%s）" % type(data).__name__)
         return None
-    text_fields = ("title_zh", "one_liner", "evidence_type", "model_sample",
-                   "mechanism", "clinical", "limitations")
-    for key in text_fields:
+    # 中文短字段只要非空即可（"综述" 只有 2 个字），长字段要求足够篇幅
+    min_len = {"title_zh": 6, "one_liner": 10, "evidence_type": 2, "model_sample": 2,
+               "mechanism": 20, "clinical": 20, "limitations": 10}
+    for key, need in min_len.items():
         value = data.get(key)
-        if not isinstance(value, str) or len(value.strip()) < 4:
+        if not isinstance(value, str) or len(value.strip()) < need:
             print("      ! 校验失败：字段 %s 缺失或过短 -> %r" % (key, value))
             return None
     findings = normalize_findings(data.get("key_findings"))
