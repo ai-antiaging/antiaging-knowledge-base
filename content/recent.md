@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-11-29 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-11-30 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,21 +15,21 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Nov 27 | Biallelic POMT2 variants as a novel cause of retinitis pigmentosa. | Genetics in medicine : official journal of the American College of Medical Genetics | [43106109](https://pubmed.ncbi.nlm.nih.gov/43106109/) | Biallelic POMT2 variants as a novel cause of retinitis pigme... |
-| 2026 Oct | Beyond Anti-aging: A Resilience-Centered Framework for Skin Longevity and the Emerging Role of Topical Adaptogens. | Cureus | [43105964](https://pubmed.ncbi.nlm.nih.gov/43105964/) | Beyond Anti-aging: A Resilience-Centered Framework for Skin ... |
-| 2025 Dec | Preoperative short-term fasting in paediatric cancer care is safe, feasible and activates protective responses. | EJC paediatric oncology | [43105694](https://pubmed.ncbi.nlm.nih.gov/43105694/) | Preoperative short-term fasting in paediatric cancer care is... |
-| 2026 | Aged Nano-Zinc Oxide Exacerbates Male Reproductive Toxicity Associated with Enhanced Oxidative Stress and DNA Damage but Reduced Apoptotic Responses Compared with Fresh nZnO. | International journal of nanomedicine | [43105689](https://pubmed.ncbi.nlm.nih.gov/43105689/) | Aged Nano-Zinc Oxide Exacerbates Male Reproductive Toxicity ... |
-| 2026 | Iron dyshomeostasis and senescence-like states in neurons: an evidence-graded synthesis of mechanisms, controversies and therapeutic opportunities in Alzheimer's disease. | Frontiers in aging neuroscience | [43105665](https://pubmed.ncbi.nlm.nih.gov/43105665/) | Iron dyshomeostasis and senescence-like states in neurons: a... |
+| 2026 Dec | Intra-Ovarian Menstrual Blood-Derived Mesenchymal Stem Cell Transplantation Improves Reproductive Function and Is Accompanied by Multisystem Phenotypic Benefits in Naturally Aged Rats. | Aging cell | [43107818](https://pubmed.ncbi.nlm.nih.gov/43107818/) | Intra-Ovarian Menstrual Blood-Derived Mesenchymal Stem Cell ... |
+| 2026 Nov 23 | ClumPyCells resolves spatial aggregation in complex tissues overcoming size biases. | Nucleic acids research | [43107804](https://pubmed.ncbi.nlm.nih.gov/43107804/) | ClumPyCells resolves spatial aggregation in complex tissues ... |
+| 2026 Nov 12 | TIMP1 Expression and NK Cell-Related Immune Heterogeneity in Colorectal Cancer. | Frontiers in bioscience (Landmark edition) | [43107747](https://pubmed.ncbi.nlm.nih.gov/43107747/) | TIMP1 Expression and NK Cell-Related Immune Heterogeneity in... |
+| 2026 Nov 29 | USP14: an emerging regulator of proteostasis-associated aging and related diseases. | Genes & genomics | [43107596](https://pubmed.ncbi.nlm.nih.gov/43107596/) | USP14: an emerging regulator of proteostasis-associated agin... |
+| 2026 Oct-Dec | Amyloid precursor like protein 1 is associated with subjective and subtle cognitive decline. | Alzheimer's & dementia (Amsterdam, Netherlands) | [43107197](https://pubmed.ncbi.nlm.nih.gov/43107197/) | Amyloid precursor like protein 1 is associated with subjecti... |
 
 ### NAD+ 与线粒体
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
+| 2026 Nov-Dec | Fibroblast Senescence-Associated States in Diabetic Foot Ulcer Non-Healing: A Dual-Loop Framework Linking Cellular Maintenance to Inflammatory-Matrix Dysfunction. | Wound repair and regeneration : official publication of the Wound Healing Society [and] the European Tissue Repair Society | [43106513](https://pubmed.ncbi.nlm.nih.gov/43106513/) | Fibroblast Senescence-Associated States in Diabetic Foot Ulc... |
 | 2026 Nov 27 | Spatially Organized Core-Shell Microcapsules Harness Epidermal-Dermal Coupling for Anti-Photoaging Therapy. | Small (Weinheim an der Bergstrasse, Germany) | [43104727](https://pubmed.ncbi.nlm.nih.gov/43104727/) | Spatially Organized Core-Shell Microcapsules Harness Epiderm... |
 | 2026 Nov 27 | Sirtuin-1 and Cerebrovascular Homeostasis: From Stress Responses to Neuroprotection. | Ageing research reviews | [43103637](https://pubmed.ncbi.nlm.nih.gov/43103637/) | Sirtuin-1 and Cerebrovascular Homeostasis: From Stress Respo... |
 | 2026 Nov 27 | Nicotinamide Mononucleotide Alleviates Neonatal Hypoxic-Ischemic White Matter Injury: Correlated Mitochondrial Remodeling and Associated Molecular Alterations. | Neurochemical research | [43102713](https://pubmed.ncbi.nlm.nih.gov/43102713/) | Nicotinamide Mononucleotide Alleviates Neonatal Hypoxic-Isch... |
 | 2026 Nov-Dec | Combined Pyruvate, Coenzyme Q10, and Nicotinamide Supplementation Preserves Mitochondrial Function and Axonal Integrity in Retinal Ganglion Cells. | BioFactors (Oxford, England) | [43099300](https://pubmed.ncbi.nlm.nih.gov/43099300/) | Combined Pyruvate, Coenzyme Q10, and Nicotinamide Supplement... |
-| 2026 Nov 8 | Ethanol Extract of Huang-Jin-Shuang-Shen Enhances Oxaliplatin Responses in Gastric Cancer Models: Associations with FBLN1 and Mitochondrial Dysfunction. | Pharmaceuticals (Basel, Switzerland) | [43093356](https://pubmed.ncbi.nlm.nih.gov/43093356/) | Ethanol Extract of Huang-Jin-Shuang-Shen Enhances Oxaliplati... |
 
 ### 尿石素 A 与线粒体自噬
 
@@ -61,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-11-29 | 自动生成*
+*最后更新：2026-11-30 | 自动生成*
