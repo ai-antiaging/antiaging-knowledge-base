@@ -35,11 +35,7 @@ geekdocCollapseSection: false
 
 ### 最新研究速递
 
-| 日期 | 研究亮点 | 期刊 | 解读 |
-|------|---------|------|------|
-| 今日 08:00 | STTT 衰老治疗策略综述、NAD⁺ 稳态机制综述 | STTT / Annu Rev Nutr | [→ 查看完整研究前沿](/research-frontier/) |
-| 昨日 | 微塑料 BPF 经肠-心轴加速心血管衰老 | Circulation (IF≈37.8) | [→ 深度解读](/news/deep-dive/2026-06-02-weekly/) |
-| 本周 | ABC 发布新共识 | Life Med | [→ ABC 追踪](/clinical-trials/#abc-consensus) |
+{{< latest-news 3 >}}
 
 **数据来源**: PubMed · bioRxiv · ClinicalTrials.gov · ABC  
 **更新频率**: 每日 08:00 自动更新
@@ -52,4 +48,4 @@ geekdocCollapseSection: false
 
 ---
 
-*最后更新：2026-06-03*
+*最后更新：{{< last-updated >}}*

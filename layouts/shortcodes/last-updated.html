@@ -1,0 +1,3 @@
+{{- /* 输出最新一篇 news 内容的日期，用于首页“最后更新”，避免手写日期过期。 */ -}}
+{{- $pages := (where site.RegularPages "Section" "news").ByDate.Reverse -}}
+{{- with first 1 $pages -}}{{- (index . 0).Date.Format "2006-01-02" -}}{{- else -}}{{- now.Format "2006-01-02" -}}{{- end -}}

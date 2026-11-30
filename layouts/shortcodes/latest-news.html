@@ -1,0 +1,23 @@
+{{- /*
+  首页“最新研究速递”表格：从 content/news 下取最新 N 篇自动渲染，
+  避免首页表格写死导致显示数月前的研究。用法：{{< latest-news 3 >}}
+*/ -}}
+{{- $count := 3 -}}
+{{- with .Get 0 -}}{{- $count = int . -}}{{- end -}}
+{{- $pages := (where site.RegularPages "Section" "news").ByDate.Reverse -}}
+{{- $labels := dict "snapshot" "研究快照" "daily-digest" "每日快讯" "deep-dive" "深度解读" "abc-update" "ABC 追踪" -}}
+<table>
+  <thead>
+    <tr><th>日期</th><th>研究亮点</th><th>类型</th><th>解读</th></tr>
+  </thead>
+  <tbody>
+  {{- range first $count $pages }}
+    <tr>
+      <td>{{ .Date.Format "2006-01-02" }}</td>
+      <td>{{ .Title }}</td>
+      <td>{{ or (index $labels .Type) .Type }}</td>
+      <td><a href="{{ .Permalink }}">→ 阅读</a></td>
+    </tr>
+  {{- end }}
+  </tbody>
+</table>
