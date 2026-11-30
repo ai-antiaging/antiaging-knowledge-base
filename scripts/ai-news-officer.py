@@ -411,13 +411,16 @@ def already_published_pmids(day):
 
 SYSTEM_PROMPT = """你是抗衰老领域的资深科学编辑，为科研人员和健康从业者写每日研究简报。
 只依据给定的标题和摘要作答，禁止引入摘要之外的信息；摘要没给的数字就写“摘要未报告”。
-输出必须是合法 JSON，字段如下（全部中文，除 title_en）：
+每个字段都必须填写，不能留空；数组字段不能是空数组。
+如果文章是综述，key_findings 写 2-3 条综述得出的主要结论（可以是定性结论，但要说清方向与证据），
+不要因为没有数字就留空；model_sample 写“综述，纳入文献情况摘要未报告”。
+输出必须是合法 JSON，字段如下（全部中文）：
 {
   "title_zh": "忠实、专业的中文标题（不要机翻腔，不要加书名号）",
   "one_liner": "一句话结论，<=45字，尽量含关键定量结果",
   "evidence_type": "人体RCT / 人体队列 / 人体观察 / 动物实验 / 细胞实验 / 综述",
   "model_sample": "研究对象与样本量，如 小鼠 n=60、人群 n=12,345；摘要未报告则写未报告",
-  "key_findings": ["2-3 条关键结果，每条 <=50 字，必须带效应量/P值/剂量/时长等具体数字"],
+  "key_findings": ["2-3 条关键结果，每条 <=50 字，尽量带效应量/P值/剂量/时长"],
   "mechanism": "机制解读，60-120字，说清因果链而非罗列名词",
   "clinical": "临床或干预意义，60-120字；没有人体数据时要明确说明",
   "limitations": "研究局限，40-80字（样本、模型、随访、混杂等，至少写一条）",
@@ -461,21 +464,24 @@ def ai_summarize(paper):
 
 
 def validate_summary(data):
+    """校验并规范化模型输出；不合格返回 None 并打印原因（便于排查）。"""
     if not isinstance(data, dict):
+        print("      ! 校验失败：顶层不是对象（%s）" % type(data).__name__)
         return None
     text_fields = ("title_zh", "one_liner", "evidence_type", "model_sample",
                    "mechanism", "clinical", "limitations")
     for key in text_fields:
-        if not isinstance(data.get(key), str) or len(data[key].strip()) < 4:
+        value = data.get(key)
+        if not isinstance(value, str) or len(value.strip()) < 4:
+            print("      ! 校验失败：字段 %s 缺失或过短 -> %r" % (key, value))
             return None
-    findings = data.get("key_findings")
-    if not isinstance(findings, list) or not findings:
-        return None
-    findings = [str(f).strip() for f in findings if str(f).strip()]
+    findings = normalize_findings(data.get("key_findings"))
     if not findings:
+        print("      ! 校验失败：key_findings 为空 -> %r" % (data.get("key_findings"),))
         return None
     # 占位词说明模型没干活，宁可丢弃
     if data["one_liner"].strip() in ("详见原文", "摘要未报告", "无"):
+        print("      ! 校验失败：one_liner 是占位词 -> %r" % data["one_liner"])
         return None
     return {
         "title_zh": data["title_zh"].strip(),
@@ -488,6 +494,24 @@ def validate_summary(data):
         "limitations": data["limitations"].strip(),
         "confidence": str(data.get("confidence", "未评估")).strip(),
     }
+
+
+def normalize_findings(value):
+    """模型有时把数组写成一段字符串，这里统一成列表。"""
+    if isinstance(value, list):
+        items = value
+    elif isinstance(value, str):
+        items = re.split(r"[\n；;]+|(?<=[。！？])\s*(?=\d+[.、)])", value)
+    else:
+        return []
+    out = []
+    for item in items:
+        if isinstance(item, dict):
+            item = "；".join(str(v) for v in item.values() if v)
+        text = re.sub(r"^\s*(?:[-*•]|\d+[.、)])\s*", "", str(item)).strip()
+        if len(text) >= 4:
+            out.append(text)
+    return out
 
 
 # ---------------------------------------------------------------- 输出
