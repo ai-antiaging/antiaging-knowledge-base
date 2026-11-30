@@ -42,9 +42,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       
+      - name: Check for an existing open issue
+        id: existing
+        if: env.lychee_exit_code != 0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(gh api --method GET search/issues \
+            -f q="repo:${GITHUB_REPOSITORY} is:issue is:open in:title 发现失效链接" \
+            --jq '.total_count')
+          echo "open duplicate issues: ${COUNT}"
+          echo "count=${COUNT}" >> "$GITHUB_OUTPUT"
+
       - name: Create Issue On Fail
         # 检出死链是预期结果而非任务失败：不再以失败收场，避免 GitHub 每天发失败邮件
-        if: env.lychee_exit_code != 0
+        # 已有同类 issue 时不再新建（历史上曾累积 153 个重复 issue）
+        if: env.lychee_exit_code != 0 && steps.existing.outputs.count == '0'
         uses: peter-evans/create-issue-from-file@v4
         with:
           title: 发现失效链接

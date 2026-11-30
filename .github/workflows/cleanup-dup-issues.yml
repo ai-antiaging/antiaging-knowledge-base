@@ -1,0 +1,35 @@
+name: Cleanup Duplicate Link Issues
+
+# 手动清理：链接检查每天新建一个「发现失效链接」issue，历史上累积了 153 个。
+# 修复后 broken-links.yml 已加去重判断，不再自动堆积；这个工作流用于一次性收尾。
+# 注意：GITHUB_TOKEN 关闭 issue 需要 issues: write（见下方 permissions）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      keep:
+        description: '保留最新的几个 issue（默认 0 = 全部关闭）'
+        required: false
+        default: '0'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Close duplicate link issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KEEP: ${{ inputs.keep }}
+        run: python scripts/close-dup-link-issues.py
