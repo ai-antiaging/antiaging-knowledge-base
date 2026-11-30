@@ -1,148 +1,50 @@
 ---
 title: "每日快讯 · 2026-11-30"
 date: 2026-11-30
-description: "抗衰老领域最新研究进展速递"
+description: "抗衰老领域最新研究精选：1 篇，含关键数据与机制解读"
 draft: false
 type: "daily-digest"
 ---
 
 # 📰 每日快讯 · 2026-11-30
 
-> **AI 生成摘要** · 过去 24 小时高影响力研究 · PubMed 精选
+> **今日精选 1 篇** · 期刊分级筛选（旗舰刊 / 领域权威）· 跨天去重 · AI 结构化解读
+
+---
+## 1. 衰老大脑线粒体蛋白输入组件下降，但未触发线粒体未折叠蛋白反应
+
+> An age-related decline in levels of mitochondrial protein import components without clear activation of mitochondrial unfolded protein response in the brain of Nothobranchius furzeri.
+
+| 期刊 | 类型 | 发表日期 | 证据强度 |
+|------|------|----------|----------|
+| Biogerontology（领域权威） | 研究论文 | 2026 Nov 28 | 低 |
+
+**一句话结论**：老年鳉鱼脑中线粒体蛋白输入组件随龄减少，却未见UPRmt明确激活
+
+**研究对象**：短寿命鳉鱼（Nothobranchius furzeri）幼年与老年个体，具体样本量摘要未报告
+
+**关键数据**
+
+- 老年鳉鱼脑内线粒体蛋白输入组件在基因和蛋白水平均发生改变
+- 上述改变未伴随线粒体未折叠蛋白反应（UPRmt）的明确激活
+- 早期暴露于MitoBloCK-6降低幼鱼存活率，成年后基因水平无长期改变，蛋白水平仅轻度影响
+
+**机制解读**：随脑衰老，负责将千余种核编码蛋白运入线粒体的输入通路组件表达下降，本应通过上调线粒体蛋白酶与伴侣转录来缓解蛋白稳态压力的UPRmt却未被激活，提示衰老脑内线粒体蛋白稳态的应激感应或信号传导环节可能失灵，输入受损与保护性反应脱耦联。
+
+**临床 / 干预意义**：该结果来自短寿命鱼类模型，不能直接推及人体。它提示衰老脑内线粒体蛋白输入障碍可能缺乏代偿性UPRmt保护，为神经退行性变机制提供线索；但尚无人体干预数据，不能据此提出临床建议。
+
+**局限**：仅为鱼类模型，样本量未报告；未设多时间点随访；抑制剂实验以存活和组学为终点，缺乏功能与因果验证。
+
+**原文**：[PMID 43106642](https://pubmed.ncbi.nlm.nih.gov/43106642/) · **DOI**：[10.1007/s10522-026-10554-6](https://doi.org/10.1007/s10522-026-10554-6) · **作者**：Savel O、Raboisson M 等
 
 ---
 
-## 研究 1: Deciphering the "ATF3-DNMT1-THBS1" Axis: DNA methylation Regulation of Osteoclastogenesis and Osteoporosis Therapy.
+**筛选口径**：PubMed 近 3 天新发表 · 期刊白名单（Nature/Science/Cell 系与衰老领域权威刊） · 衰老生物学主题信号打分 · 排除勘误、评论、病例报告与已收录文献。
 
-**期刊**: Advanced science (Weinheim, Baden-Wurttemberg, Germany)  
-**发表日期**: 2026 Nov 29  
-**第一作者**: Chen K 等 | **PMID**: [43107805](https://pubmed.ncbi.nlm.nih.gov/43107805/)  
-**DOI**: [](https://doi.org/)
+**入选标准**：宁可少而精——当天没有够格的研究就只发少量条目，不做定额填充。
 
-### 🌟 研究亮点
-
-详见原文
-
-### 🔬 关键发现
-
-详见原文
-
-### 🧪 方法简介
-
-详见原文
-
-### 🏥 临床相关性
-
-详见原文
+**生成时间**：2026-11-30 11:53 · **摘要模型**：DeepSeek
 
 ---
 
-## 研究 2: Perinatal Factors Associated with Culture of Wharton's Jelly-Derived Mesenchymal Stem Cells.
-
-**期刊**: International journal of stem cells  
-**发表日期**: 2026 Nov 30  
-**第一作者**: Lee YJ 等 | **PMID**: [43107776](https://pubmed.ncbi.nlm.nih.gov/43107776/)  
-**DOI**: [](https://doi.org/)
-
-### 🌟 研究亮点
-
-详见原文
-
-### 🔬 关键发现
-
-详见原文
-
-### 🧪 方法简介
-
-详见原文
-
-### 🏥 临床相关性
-
-详见原文
-
----
-
-## 研究 3: Regulatory Acceptance of New Approach Methodologies for Veterinary Drug Authorization: Current Status and Challenges.
-
-**期刊**: International journal of stem cells  
-**发表日期**: 2026 Nov 30  
-**第一作者**: Hong S 等 | **PMID**: [43107775](https://pubmed.ncbi.nlm.nih.gov/43107775/)  
-**DOI**: [](https://doi.org/)
-
-### 🌟 研究亮点
-
-详见原文
-
-### 🔬 关键发现
-
-详见原文
-
-### 🧪 方法简介
-
-详见原文
-
-### 🏥 临床相关性
-
-详见原文
-
----
-
-## 研究 4: CRISPR-Based Genome Engineering of Pluripotent Stem Cells for Modeling and Functional Gene Discovery in Neurological Disease.
-
-**期刊**: International journal of stem cells  
-**发表日期**: 2026 Nov 30  
-**第一作者**: Kim Y 等 | **PMID**: [43107774](https://pubmed.ncbi.nlm.nih.gov/43107774/)  
-**DOI**: [](https://doi.org/)
-
-### 🌟 研究亮点
-
-该综述系统梳理了CRISPR基因组工程在人多能干细胞神经疾病建模中的应用，核心在于通过同基因型疾病建模解决患者来源iPSCs缺乏遗传背景匹配对照的根本难题，从而使疾病相关变异的效果得以独立解析。
-
-### 🔬 关键发现
-
-综述按读出方式（从生存筛选到FACS及高内涵表型分析）调查了iPSC神经模型中的pooled screens，并检视了阿尔茨海默病、帕金森病和亨廷顿病的CRISPR工程PSC模型（含类器官），同时指出同基因型比较的局限性。
-
-### 🧪 方法简介
-
-整合CRISPR工具包与pooled筛选策略，在iPSC来源神经模型中实现从变异到单倍型的筛选与编辑汇聚，支持无偏功能基因发现。
-
-### 🏥 临床相关性
-
-为神经疾病变异的功能验证提供可编程平台，但向人类神经模型的转化仍受读出深度与规模、扰动范围与保真度、以及模型生理背景与通量的制约。
-
----
-
-## 研究 5: Unraveling the longitudinal dynamics of depressive symptoms and cognitive function in aging: insights from temporal network analysis.
-
-**期刊**: Aging & mental health  
-**发表日期**: 2026 Nov 29  
-**第一作者**: Lu ZZ 等 | **PMID**: [43107651](https://pubmed.ncbi.nlm.nih.gov/43107651/)  
-**DOI**: [](https://doi.org/)
-
-### 🌟 研究亮点
-
-详见原文
-
-### 🔬 关键发现
-
-详见原文
-
-### 🧪 方法简介
-
-详见原文
-
-### 🏥 临床相关性
-
-详见原文
-
----
-
-
-**数据来源**: PubMed E-utilities  
-**筛选标准**: 高影响力期刊优先 · 过去 24 小时 · 衰老相关研究  
-**生成时间**: 2026-11-30 05:15:41  
-**摘要生成**: DeepSeek AI
-
----
-
-[← 返回首页](/) | [查看更多快讯](/news/)
+[← 返回首页](/antiaging-knowledge-base/) | [查看更多快讯](/antiaging-knowledge-base/news/)
