@@ -96,6 +96,9 @@ JOURNAL_TIERS = {
     "molecular psychiatry": 2, "alzheimer's & dementia": 2,
     "the american journal of clinical nutrition": 2, "european heart journal": 2,
     "age and ageing": 2, "journal of the american geriatrics society": 2,
+    "experimental gerontology": 2, "immunity & ageing": 2, "neurobiology of aging": 2,
+    "aging medicine": 2, "clinical interventions in aging": 2, "aging clinical and experimental research": 2,
+    "the journal of nutrition, health & aging": 2, "journal of nutrition, health & aging": 2,
 }
 
 # 衰老生物学信号词（标题权重更高）
@@ -137,24 +140,27 @@ TYPE_WEIGHT = {
 
 # ---------------------------------------------------------------- HTTP
 
-def http_json(url, params=None, method="GET", payload=None, timeout=60, attempts=3):
+def http_json(url, params=None, method="GET", payload=None, timeout=60, attempts=3,
+              headers=None, retry_http_codes=(429, 500, 502, 503, 504)):
     if params:
         url = url + "?" + urllib.parse.urlencode(params)
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    hdrs = {"User-Agent": USER_AGENT, "Accept": "application/json"}
     if data:
-        headers["Content-Type"] = "application/json"
+        hdrs["Content-Type"] = "application/json"
+    if headers:
+        hdrs.update(headers)
     last = None
     for attempt in range(attempts):
-        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", "replace")[:300]
-            if exc.code in (400, 401, 403, 404):
+            if exc.code not in retry_http_codes:
                 raise RuntimeError("HTTP %s: %s" % (exc.code, body))
-            last = exc
+            last = RuntimeError("HTTP %s: %s" % (exc.code, body))
         except Exception as exc:  # noqa: BLE001
             last = exc
         time.sleep(2 * (attempt + 1))
@@ -437,10 +443,17 @@ def ai_summarize(paper):
             "response_format": {"type": "json_object"},
             "temperature": 0.2,
             "max_tokens": 1400,
-        })
+        }, headers={"Authorization": "Bearer %s" % DS_API_KEY})
         content = res["choices"][0]["message"]["content"].strip()
         content = re.sub(r"^```(?:json)?|```$", "", content, flags=re.M).strip()
-        data = json.loads(content)
+        try:
+            data = json.loads(content)
+        except ValueError:
+            # 模型偶尔会在 JSON 前后附带说明文字，退一步取第一个完整对象
+            start, end = content.find("{"), content.rfind("}")
+            if start < 0 or end <= start:
+                raise
+            data = json.loads(content[start:end + 1])
     except Exception as exc:  # noqa: BLE001
         print("  ! AI 摘要失败（PMID %s）：%s" % (paper["pmid"], exc))
         return None
