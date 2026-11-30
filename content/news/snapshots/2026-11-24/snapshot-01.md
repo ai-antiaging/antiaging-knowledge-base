@@ -1,7 +1,7 @@
 ---
 title: "研究快照 · 2026-11-24 #1"
 date: 2026-11-24
-description: "Retraction notice to "A CoQ10 analog ameliorates cognitive impairment and early ..."
+description: "Retraction notice to \"A CoQ10 analog ameliorates cognitive impairment and early ..."
 draft: false
 type: "snapshot"
 ---

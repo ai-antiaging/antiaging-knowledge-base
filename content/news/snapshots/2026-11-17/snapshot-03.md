@@ -1,7 +1,7 @@
 ---
 title: "研究快照 · 2026-11-17 #3"
 date: 2026-11-17
-description: "Corrigendum to "APOE4 impairs Nrf2-PINK1/Parkin-dependent mitochondrial clearanc..."
+description: "Corrigendum to \"APOE4 impairs Nrf2-PINK1/Parkin-dependent mitochondrial clearanc..."
 draft: false
 type: "snapshot"
 ---

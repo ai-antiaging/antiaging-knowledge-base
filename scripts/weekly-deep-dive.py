@@ -12,6 +12,12 @@ from pathlib import Path
 import os
 import re
 
+def yaml_escape(text):
+    """转义 YAML 双引号字符串：论文标题里的引号曾导致 Hugo 构建失败"""
+    text = str(text).replace("\\", "\\\\").replace('"', '\\"')
+    return text.replace("\r", " ").replace("\n", " ")
+
+
 PUBMED_ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 PUBMED_ESUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 PUBMED_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
@@ -261,7 +267,7 @@ def save_deep_dive(paper, content):
     front_matter = f"""---
 title: "周深度解读 · {today}"
 date: {today}
-description: "{paper['title'][:100]}..."
+description: "{yaml_escape(paper['title'][:100])}..."
 draft: false
 type: "deep-dive"
 ---

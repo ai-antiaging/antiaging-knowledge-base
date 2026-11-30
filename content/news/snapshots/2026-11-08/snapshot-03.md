@@ -1,7 +1,7 @@
 ---
 title: "研究快照 · 2026-11-08 #3"
 date: 2026-11-08
-description: "Retraction notice to "c-Src-dependent transactivation of PDGFR contributes to TN..."
+description: "Retraction notice to \"c-Src-dependent transactivation of PDGFR contributes to TN..."
 draft: false
 type: "snapshot"
 ---

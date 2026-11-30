@@ -1,7 +1,7 @@
 ---
 title: "研究快照 · 2026-11-20 #2"
 date: 2026-11-20
-description: "Corrigendum to "Characterization and anti-tumor bioactivity of astragalus polysa..."
+description: "Corrigendum to \"Characterization and anti-tumor bioactivity of astragalus polysa..."
 draft: false
 type: "snapshot"
 ---

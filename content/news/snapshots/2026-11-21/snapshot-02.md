@@ -1,7 +1,7 @@
 ---
 title: "研究快照 · 2026-11-21 #2"
 date: 2026-11-21
-description: "Corrigendum to "Phase-separated hierarchical porous PLLA/Gelatin scaffolds for s..."
+description: "Corrigendum to \"Phase-separated hierarchical porous PLLA/Gelatin scaffolds for s..."
 draft: false
 type: "snapshot"
 ---

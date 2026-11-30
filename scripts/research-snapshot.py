@@ -11,6 +11,12 @@ from datetime import datetime, timedelta
 from pathlib import Path
 import os
 
+def yaml_escape(text):
+    """转义 YAML 双引号字符串：论文标题里的引号曾导致 Hugo 构建失败"""
+    text = str(text).replace("\\", "\\\\").replace('"', '\\"')
+    return text.replace("\r", " ").replace("\n", " ")
+
+
 PUBMED_ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 PUBMED_ESUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 PUBMED_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
@@ -205,7 +211,7 @@ def save_snapshot(paper, card_content):
     content = f"""---
 title: "研究快照 · {today} #{seq}"
 date: {today}
-description: "{paper['title'][:80]}..."
+description: "{yaml_escape(paper['title'][:80])}..."
 draft: false
 type: "snapshot"
 ---

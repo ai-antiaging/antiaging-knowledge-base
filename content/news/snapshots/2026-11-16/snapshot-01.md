@@ -1,7 +1,7 @@
 ---
 title: "研究快照 · 2026-11-16 #1"
 date: 2026-11-16
-description: "Corrigendum to "Qi-Gu capsule alleviates osteoporosis by inhibiting mesenchymal ..."
+description: "Corrigendum to \"Qi-Gu capsule alleviates osteoporosis by inhibiting mesenchymal ..."
 draft: false
 type: "snapshot"
 ---

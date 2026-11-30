@@ -1,7 +1,7 @@
 ---
 title: "研究快照 · 2026-11-12 #2"
 date: 2026-11-12
-description: "Corrigendum to "MiR-143 enhances the antitumor activity of shikonin by targeting..."
+description: "Corrigendum to \"MiR-143 enhances the antitumor activity of shikonin by targeting..."
 draft: false
 type: "snapshot"
 ---

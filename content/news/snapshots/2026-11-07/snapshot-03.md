@@ -1,7 +1,7 @@
 ---
 title: "研究快照 · 2026-11-07 #3"
 date: 2026-11-07
-description: "Corrigendum to "STING regulates aging-related osteoporosis by mediating the Hk2-..."
+description: "Corrigendum to \"STING regulates aging-related osteoporosis by mediating the Hk2-..."
 draft: false
 type: "snapshot"
 ---

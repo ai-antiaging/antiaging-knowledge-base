@@ -1,7 +1,7 @@
 ---
 title: "研究快照 · 2026-11-10 #2"
 date: 2026-11-10
-description: "Retraction notice to "In vitro evaluation of ferutinin on proliferation and oste..."
+description: "Retraction notice to \"In vitro evaluation of ferutinin on proliferation and oste..."
 draft: false
 type: "snapshot"
 ---

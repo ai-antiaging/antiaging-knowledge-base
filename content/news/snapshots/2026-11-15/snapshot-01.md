@@ -1,7 +1,7 @@
 ---
 title: "研究快照 · 2026-11-15 #1"
 date: 2026-11-15
-description: "Corrigendum to "CSF and blood glial fibrillary acidic protein for the diagnosis ..."
+description: "Corrigendum to \"CSF and blood glial fibrillary acidic protein for the diagnosis ..."
 draft: false
 type: "snapshot"
 ---
