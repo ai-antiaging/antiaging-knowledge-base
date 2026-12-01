@@ -13,6 +13,9 @@ draft: false
 
 ## 最新解读
 
+- **[Skeletal Muscle Adiposity and Contractile Volume Are Associated With Muscle Strength and Unravel New Clues to Muscle Aging.](./2026-12-01-weekly/)** — 2026年12月01日
+  - *Aging cell* · PMID: 43117192
+
 - **[Failure in an infant with IL2RG-related severe combined immunodeficiency: a case report.](./2026-11-24-weekly/)** — 2026年11月24日
   - *Open life sciences* · PMID: 43075315
 
