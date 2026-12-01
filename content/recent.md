@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-11-30 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-01 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,21 +15,21 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Dec | Intra-Ovarian Menstrual Blood-Derived Mesenchymal Stem Cell Transplantation Improves Reproductive Function and Is Accompanied by Multisystem Phenotypic Benefits in Naturally Aged Rats. | Aging cell | [43107818](https://pubmed.ncbi.nlm.nih.gov/43107818/) | Intra-Ovarian Menstrual Blood-Derived Mesenchymal Stem Cell ... |
-| 2026 Nov 23 | ClumPyCells resolves spatial aggregation in complex tissues overcoming size biases. | Nucleic acids research | [43107804](https://pubmed.ncbi.nlm.nih.gov/43107804/) | ClumPyCells resolves spatial aggregation in complex tissues ... |
-| 2026 Nov 12 | TIMP1 Expression and NK Cell-Related Immune Heterogeneity in Colorectal Cancer. | Frontiers in bioscience (Landmark edition) | [43107747](https://pubmed.ncbi.nlm.nih.gov/43107747/) | TIMP1 Expression and NK Cell-Related Immune Heterogeneity in... |
-| 2026 Nov 29 | USP14: an emerging regulator of proteostasis-associated aging and related diseases. | Genes & genomics | [43107596](https://pubmed.ncbi.nlm.nih.gov/43107596/) | USP14: an emerging regulator of proteostasis-associated agin... |
-| 2026 Oct-Dec | Amyloid precursor like protein 1 is associated with subjective and subtle cognitive decline. | Alzheimer's & dementia (Amsterdam, Netherlands) | [43107197](https://pubmed.ncbi.nlm.nih.gov/43107197/) | Amyloid precursor like protein 1 is associated with subjecti... |
+| 2026 Dec | Neural Stem Cell-Derived Extracellular Vesicles Inhibit Microglial Dysfunction in Depression Through Targeting miR-16-5p/Cxcr4 Axis. | MedComm | [43115652](https://pubmed.ncbi.nlm.nih.gov/43115652/) | Neural Stem Cell-Derived Extracellular Vesicles Inhibit Micr... |
+| 2026 | The skull marrow-meninges-brain interface in Alzheimer's disease with a focus on amyloid-associated immune remodeling. | Frontiers in aging neuroscience | [43115566](https://pubmed.ncbi.nlm.nih.gov/43115566/) | The skull marrow-meninges-brain interface in Alzheimer's dis... |
+| 2026 | Modulating the brain-immune-vascular axis in depression and stress-related disorders: Immunometabolic, neuroinflammatory, and neurovascular mechanisms of Rhodiola rosea and beetroot-derived nitrate, and exercise adaptations for physical optimization. | Frontiers in immunology | [43115523](https://pubmed.ncbi.nlm.nih.gov/43115523/) | Modulating the brain-immune-vascular axis in depression and ... |
+| 2026 Nov 14 | Tmem59 deficiency alters the aging-related transcriptional landscape and neuronal differentiation trajectory in globose basal cells and olfactory sensory neurons. | Journal of Zhejiang University. Science. B | [43115094](https://pubmed.ncbi.nlm.nih.gov/43115094/) | Tmem59 deficiency alters the aging-related transcriptional l... |
+| 2026 Nov 30 | Mesenchymal stromal cells ameliorate experimental PSC alongside gut microbiota remodeling and enhanced vitamin B6 metabolism. | Virulence | [43114878](https://pubmed.ncbi.nlm.nih.gov/43114878/) | Mesenchymal stromal cells ameliorate experimental PSC alongs... |
 
 ### NAD+ 与线粒体
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Nov-Dec | Fibroblast Senescence-Associated States in Diabetic Foot Ulcer Non-Healing: A Dual-Loop Framework Linking Cellular Maintenance to Inflammatory-Matrix Dysfunction. | Wound repair and regeneration : official publication of the Wound Healing Society [and] the European Tissue Repair Society | [43106513](https://pubmed.ncbi.nlm.nih.gov/43106513/) | Fibroblast Senescence-Associated States in Diabetic Foot Ulc... |
-| 2026 Nov 27 | Spatially Organized Core-Shell Microcapsules Harness Epidermal-Dermal Coupling for Anti-Photoaging Therapy. | Small (Weinheim an der Bergstrasse, Germany) | [43104727](https://pubmed.ncbi.nlm.nih.gov/43104727/) | Spatially Organized Core-Shell Microcapsules Harness Epiderm... |
-| 2026 Nov 27 | Sirtuin-1 and Cerebrovascular Homeostasis: From Stress Responses to Neuroprotection. | Ageing research reviews | [43103637](https://pubmed.ncbi.nlm.nih.gov/43103637/) | Sirtuin-1 and Cerebrovascular Homeostasis: From Stress Respo... |
-| 2026 Nov 27 | Nicotinamide Mononucleotide Alleviates Neonatal Hypoxic-Ischemic White Matter Injury: Correlated Mitochondrial Remodeling and Associated Molecular Alterations. | Neurochemical research | [43102713](https://pubmed.ncbi.nlm.nih.gov/43102713/) | Nicotinamide Mononucleotide Alleviates Neonatal Hypoxic-Isch... |
-| 2026 Nov-Dec | Combined Pyruvate, Coenzyme Q10, and Nicotinamide Supplementation Preserves Mitochondrial Function and Axonal Integrity in Retinal Ganglion Cells. | BioFactors (Oxford, England) | [43099300](https://pubmed.ncbi.nlm.nih.gov/43099300/) | Combined Pyruvate, Coenzyme Q10, and Nicotinamide Supplement... |
+| 2026 Dec 1 | SIRTing up the ageing heart: NAD+ as therapeutic opportunity? | Cardiovascular research | [43114879](https://pubmed.ncbi.nlm.nih.gov/43114879/) | SIRTing up the ageing heart: NAD+ as therapeutic opportunity... |
+| 2026 Sep 9 | UQCRC2 lactylation-mediated mitophagy orchestrates colorectal cancer cell metabolism to establish a drug-tolerant state during chemotherapy. | Molecular cancer | [43114399](https://pubmed.ncbi.nlm.nih.gov/43114399/) | UQCRC2 lactylation-mediated mitophagy orchestrates colorecta... |
+| 2026 Nov 30 | Aged sensory neurons exhibit increased cytoplasmic viscosity and impaired axonal translation. | The EMBO journal | [43113836](https://pubmed.ncbi.nlm.nih.gov/43113836/) | Aged sensory neurons exhibit increased cytoplasmic viscosity... |
+| 2026 Nov 24 | Mitigating biological aging in presbycusis: The potential role of lifestyle interventions. | American journal of otolaryngology | [43112641](https://pubmed.ncbi.nlm.nih.gov/43112641/) | Mitigating biological aging in presbycusis: The potential ro... |
+| 2026 Nov 27 | Mitochondrial Dysfunction as a Central Hub of Aging: From Molecular Cascades to Inter-Organ Communication Networks. | Gerontology | [43111820](https://pubmed.ncbi.nlm.nih.gov/43111820/) | Mitochondrial Dysfunction as a Central Hub of Aging: From Mo... |
 
 ### 尿石素 A 与线粒体自噬
 
@@ -61,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-11-30 | 自动生成*
+*最后更新：2026-12-01 | 自动生成*
