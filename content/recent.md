@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-01 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-02 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,31 +15,31 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Dec | Neural Stem Cell-Derived Extracellular Vesicles Inhibit Microglial Dysfunction in Depression Through Targeting miR-16-5p/Cxcr4 Axis. | MedComm | [43115652](https://pubmed.ncbi.nlm.nih.gov/43115652/) | Neural Stem Cell-Derived Extracellular Vesicles Inhibit Micr... |
-| 2026 | The skull marrow-meninges-brain interface in Alzheimer's disease with a focus on amyloid-associated immune remodeling. | Frontiers in aging neuroscience | [43115566](https://pubmed.ncbi.nlm.nih.gov/43115566/) | The skull marrow-meninges-brain interface in Alzheimer's dis... |
-| 2026 | Modulating the brain-immune-vascular axis in depression and stress-related disorders: Immunometabolic, neuroinflammatory, and neurovascular mechanisms of Rhodiola rosea and beetroot-derived nitrate, and exercise adaptations for physical optimization. | Frontiers in immunology | [43115523](https://pubmed.ncbi.nlm.nih.gov/43115523/) | Modulating the brain-immune-vascular axis in depression and ... |
-| 2026 Nov 14 | Tmem59 deficiency alters the aging-related transcriptional landscape and neuronal differentiation trajectory in globose basal cells and olfactory sensory neurons. | Journal of Zhejiang University. Science. B | [43115094](https://pubmed.ncbi.nlm.nih.gov/43115094/) | Tmem59 deficiency alters the aging-related transcriptional l... |
-| 2026 Nov 30 | Mesenchymal stromal cells ameliorate experimental PSC alongside gut microbiota remodeling and enhanced vitamin B6 metabolism. | Virulence | [43114878](https://pubmed.ncbi.nlm.nih.gov/43114878/) | Mesenchymal stromal cells ameliorate experimental PSC alongs... |
+| 2026 Dec 2 | Mexican Milpa diet: a sustainable proposal for a geroprotective diet. | Critical reviews in food science and nutrition | [43123161](https://pubmed.ncbi.nlm.nih.gov/43123161/) | Mexican Milpa diet: a sustainable proposal for a geroprotect... |
+| 2026 Dec 2 | DCAF7 safeguards hematopoietic stem cell function by restricting RAC2 hyperactivation. | Clinical science (London, England : 1979) | [43123141](https://pubmed.ncbi.nlm.nih.gov/43123141/) | DCAF7 safeguards hematopoietic stem cell function by restric... |
+| 2026 Dec 2 | Ovarian steroidogenesis before and beyond the follicle: a cross-species review. | Biology of reproduction | [43122984](https://pubmed.ncbi.nlm.nih.gov/43122984/) | Ovarian steroidogenesis before and beyond the follicle: a cr... |
+| 2026 Dec 2 | Discovery of 1,2,4-Trisubstituted Benzene Derivatives as USP25 Inhibitors to Ameliorate Cognitive Impairment. | Journal of medicinal chemistry | [43122818](https://pubmed.ncbi.nlm.nih.gov/43122818/) | Discovery of 1,2,4-Trisubstituted Benzene Derivatives as USP... |
+| 2026 Nov 23 | BayesCNet: Bayesian inference for cell type-specific regulatory networks from single-cell multiome data. | Nucleic acids research | [43122498](https://pubmed.ncbi.nlm.nih.gov/43122498/) | BayesCNet: Bayesian inference for cell type-specific regulat... |
 
 ### NAD+ 与线粒体
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
+| 2026 | Cardiac aging: from metabolic rewiring to epigenetic drift an integrative review. | Frontiers in aging | [43121434](https://pubmed.ncbi.nlm.nih.gov/43121434/) | Cardiac aging: from metabolic rewiring to epigenetic drift a... |
+| 2026 Dec | Comparative Transcriptomic Profiling of Mesenchymal Stem Cells, Nicotinamide Mononucleotide, and Rapamycin Interventions Reveals Shared Attenuation of Immunosenescence Signatures in Aged Dogs. | Aging cell | [43116519](https://pubmed.ncbi.nlm.nih.gov/43116519/) | Comparative Transcriptomic Profiling of Mesenchymal Stem Cel... |
 | 2026 Dec 1 | SIRTing up the ageing heart: NAD+ as therapeutic opportunity? | Cardiovascular research | [43114879](https://pubmed.ncbi.nlm.nih.gov/43114879/) | SIRTing up the ageing heart: NAD+ as therapeutic opportunity... |
 | 2026 Sep 9 | UQCRC2 lactylation-mediated mitophagy orchestrates colorectal cancer cell metabolism to establish a drug-tolerant state during chemotherapy. | Molecular cancer | [43114399](https://pubmed.ncbi.nlm.nih.gov/43114399/) | UQCRC2 lactylation-mediated mitophagy orchestrates colorecta... |
 | 2026 Nov 30 | Aged sensory neurons exhibit increased cytoplasmic viscosity and impaired axonal translation. | The EMBO journal | [43113836](https://pubmed.ncbi.nlm.nih.gov/43113836/) | Aged sensory neurons exhibit increased cytoplasmic viscosity... |
-| 2026 Nov 24 | Mitigating biological aging in presbycusis: The potential role of lifestyle interventions. | American journal of otolaryngology | [43112641](https://pubmed.ncbi.nlm.nih.gov/43112641/) | Mitigating biological aging in presbycusis: The potential ro... |
-| 2026 Nov 27 | Mitochondrial Dysfunction as a Central Hub of Aging: From Molecular Cascades to Inter-Organ Communication Networks. | Gerontology | [43111820](https://pubmed.ncbi.nlm.nih.gov/43111820/) | Mitochondrial Dysfunction as a Central Hub of Aging: From Mo... |
 
 ### 尿石素 A 与线粒体自噬
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
+| 2027 Jan | Upcycling Agri-Food By-Products into Redox-Active Ingredients for Skeletal Muscle Health: From Processing Chemistry to Human Translation. | Trends in food science & technology | [43116101](https://pubmed.ncbi.nlm.nih.gov/43116101/) | Upcycling Agri-Food By-Products into Redox-Active Ingredient... |
 | 2026 Nov 19 | Urolithin A Attenuates MPP+-Induced Cellular Injury in SH-SY5Y Cells and Modulates Autophagy- and Mitophagy-Associated Markers. | Life (Basel, Switzerland) | [43090783](https://pubmed.ncbi.nlm.nih.gov/43090783/) | Urolithin A Attenuates MPP+-Induced Cellular Injury in SH-SY... |
 | 2026 Aug 29 | Restoring cellular homeostasis via vesicle-mediated mitochondrial delivery and regulation of mitochondrial turnover. | Journal of nanobiotechnology | [43069143](https://pubmed.ncbi.nlm.nih.gov/43069143/) | Restoring cellular homeostasis via vesicle-mediated mitochon... |
 | 2026 Nov 4 | Urolithin A: Biosynthesis at a Glance and Biological Properties Supported by Recent Preclinical and Clinical Evidence. | Molecules (Basel, Switzerland) | [43029295](https://pubmed.ncbi.nlm.nih.gov/43029295/) | Urolithin A: Biosynthesis at a Glance and Biological Propert... |
 | 2026 Nov 13 | Urolithin A Modulates SIRT-1 Mediated Improvement of Mitochondrial Health in Experimental Model of Oxaliplatin Induced Peripheral Neuropathy. | Phytotherapy research : PTR | [43026648](https://pubmed.ncbi.nlm.nih.gov/43026648/) | Urolithin A Modulates SIRT-1 Mediated Improvement of Mitocho... |
-| 2026 Dec | Structure-based binding pocket conservation analysis identifies 9-OH urolithin dehydroxylase candidates across phylogenetically diverse bacteria. | Biochemistry and biophysics reports | [43017136](https://pubmed.ncbi.nlm.nih.gov/43017136/) | Structure-based binding pocket conservation analysis identif... |
 
 ### 亚精胺与自噬
 
@@ -61,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-01 | 自动生成*
+*最后更新：2026-12-02 | 自动生成*
