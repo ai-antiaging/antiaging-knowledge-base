@@ -2,8 +2,18 @@ name: AI News Officer - Daily Digest
 
 on:
   schedule:
-    - cron: '0 0 * * *'  # 每天 00:00 UTC（北京时间 08:00）
+    # GitHub 的定时任务经常延迟数小时（实测 00:00 UTC 的档位曾延到 12:00-23:00 UTC），
+    # 所以配 4 个时间点抢一个「早发布」的机会；脚本本身幂等，当天已生成就直接退出。
+    - cron: '0 0 * * *'
+    - cron: '30 2 * * *'
+    - cron: '30 5 * * *'
+    - cron: '0 9 * * *'
   workflow_dispatch:  # 允许手动触发
+    inputs:
+      force:
+        description: '当天已存在时强制重新生成（v3 幂等，默认跳过）'
+        required: false
+        default: 'false'
 
 jobs:
   daily-digest:
@@ -33,8 +43,11 @@ jobs:
         id: news
         env:
           DS_API_KEY: ${{ secrets.DS_API_KEY }}
+          FORCE_INPUT: ${{ github.event.inputs.force }}
         run: |
-          python scripts/ai-news-officer.py
+          EXTRA=""
+          if [ "${FORCE_INPUT}" = "true" ]; then EXTRA="--force"; fi
+          python scripts/ai-news-officer.py $EXTRA
           echo "digest_completed=true" >> $GITHUB_OUTPUT
       
       - name: Check for new content

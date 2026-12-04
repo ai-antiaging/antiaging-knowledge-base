@@ -660,6 +660,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="只选题，不调用 AI、不写文件")
     parser.add_argument("--date", default=None, help="指定日期 YYYY-MM-DD（默认今天）")
+    parser.add_argument("--force", action="store_true", help="当天快讯已存在时仍然重新生成")
     args = parser.parse_args()
     day = args.date or datetime.now().strftime("%Y-%m-%d")
 
@@ -667,6 +668,17 @@ def main():
     print("AI 新闻官 v3 · %s" % day)
     print("DeepSeek: %s" % ("已配置" if DS_API_KEY else "未配置（只做选题，不产出内容）"))
     print("=" * 64)
+
+    # 幂等：GitHub 的定时任务经常延迟几个小时，工作流配了多个时间点，
+    # 当天已经生成过就跳过，避免重复计费、重复提交。
+    existing = os.path.join(NEWS_DIR, "daily-digest-%s.md" % day)
+    if os.path.exists(existing) and not args.force and not args.dry_run:
+        with open(existing, encoding="utf-8") as fh:
+            done = fh.read()
+        if "今日精选" in done and len(re.findall(r"(?m)^## \d+\. ", done)) > 0:
+            print("当天快讯已存在（%d 篇），跳过。如需重生成请加 --force。"
+                  % len(re.findall(r"(?m)^## \d+\. ", done)))
+            return 0
 
     selected = select_papers(day)
     if not selected:
