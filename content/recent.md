@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-04 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-05 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,21 +15,21 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Nov 27 | Increased Metabolic Stress Is Associated with Worse Visual Outcome and Enhanced Neuroinflammation and Oxidative Stress After Ischemic Optic Neuropathy. | Aging and disease | [43131488](https://pubmed.ncbi.nlm.nih.gov/43131488/) | Increased Metabolic Stress Is Associated with Worse Visual O... |
-| 2026 Dec 1 | Hypoxic Induction of Lysyl Oxidase Facilitates Senescence Bypass to Maintain Glioma Stem Cells. | Aging and disease | [43131486](https://pubmed.ncbi.nlm.nih.gov/43131486/) | Hypoxic Induction of Lysyl Oxidase Facilitates Senescence By... |
-| 2026 Nov 19 | Terazosin and Cellular Maintenance in Age-Related Disease: Mechanisms and Translational Opportunities. | Aging and disease | [43131485](https://pubmed.ncbi.nlm.nih.gov/43131485/) | Terazosin and Cellular Maintenance in Age-Related Disease: M... |
-| 2026 Nov 25 | Multiparametric Profiling Reveals a Convergent Senescence-Like Program Linking Metabolic, Genotoxic, and Inflammatory Stress in Microglia to Neurodegeneration. | Aging and disease | [43131484](https://pubmed.ncbi.nlm.nih.gov/43131484/) | Multiparametric Profiling Reveals a Convergent Senescence-Li... |
-| 2026 Nov 19 | Mechanistic Roles and Therapeutic Prospects of PAK1 in Aging and Age-Related Diseases. | Aging and disease | [43131483](https://pubmed.ncbi.nlm.nih.gov/43131483/) | Mechanistic Roles and Therapeutic Prospects of PAK1 in Aging... |
+| 2026 Dec 4 | The Role of Iron in Ischemia-Reperfusion Injury: Underlying Mechanisms and Therapeutic Targets in Kidney Transplantation. | American journal of transplantation : official journal of the American Society of Transplantation and the American Society of Transplant Surgeons | [43139209](https://pubmed.ncbi.nlm.nih.gov/43139209/) | The Role of Iron in Ischemia-Reperfusion Injury: Underlying ... |
+| 2026 Dec 4 | Endometriosis Chronic Pain Phenotypes and Nicotinamide Adenine Dinucleotide (NAD+) Metabolism: A Scoping Review. | The journal of pain | [43139149](https://pubmed.ncbi.nlm.nih.gov/43139149/) | Endometriosis Chronic Pain Phenotypes and Nicotinamide Adeni... |
+| 2026 Dec 4 | NOX2 and NOX4 dysregulation in skeletal muscle during aging and disease: Exercise-induced redox remodeling and functional implications. | Free radical biology & medicine | [43139108](https://pubmed.ncbi.nlm.nih.gov/43139108/) | NOX2 and NOX4 dysregulation in skeletal muscle during aging ... |
+| 2026 Dec 4 | Senolytic UBX1325 (foselutoclax) in diabetic macular edema: the ASPIRE phase 2b trial. | Aging | [43139071](https://pubmed.ncbi.nlm.nih.gov/43139071/) | Senolytic UBX1325 (foselutoclax) in diabetic macular edema: ... |
+| 2026 Dec 3 | Retraction of: Genetical modification on adipose-derived stem cells facilitates facial nerve regeneration. | Aging | [43139060](https://pubmed.ncbi.nlm.nih.gov/43139060/) | Retraction of: Genetical modification on adipose-derived ste... |
 
 ### NAD+ 与线粒体
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Nov 19 | Metabolic Reprogramming in the Aging Heart: Mechanisms, Cellular Senescence, and Translational Perspectives. | Aging and disease | [43131482](https://pubmed.ncbi.nlm.nih.gov/43131482/) | Metabolic Reprogramming in the Aging Heart: Mechanisms, Cell... |
-| 2026 | The MQC-Metal-PANoptosis Axis in Sepsis: A Two-Hit Model of Immune Exhaustion. | International journal of medical sciences | [43129584](https://pubmed.ncbi.nlm.nih.gov/43129584/) | The MQC-Metal-PANoptosis Axis in Sepsis: A Two-Hit Model of ... |
-| 2026 Dec | Metabolic Regulation of PANoptosis: Connecting Cellular Metabolism, Mitochondrial Behavior, and Nutrient Sensing in Inflammatory Cell Death. | Immunity, inflammation and disease | [43127905](https://pubmed.ncbi.nlm.nih.gov/43127905/) | Metabolic Regulation of PANoptosis: Connecting Cellular Meta... |
-| 2026 | Cardiac aging: from metabolic rewiring to epigenetic drift an integrative review. | Frontiers in aging | [43121434](https://pubmed.ncbi.nlm.nih.gov/43121434/) | Cardiac aging: from metabolic rewiring to epigenetic drift a... |
-| 2026 Dec | Comparative Transcriptomic Profiling of Mesenchymal Stem Cells, Nicotinamide Mononucleotide, and Rapamycin Interventions Reveals Shared Attenuation of Immunosenescence Signatures in Aged Dogs. | Aging cell | [43116519](https://pubmed.ncbi.nlm.nih.gov/43116519/) | Comparative Transcriptomic Profiling of Mesenchymal Stem Cel... |
+| 2026 Dec 4 | Activation of the NAD(+)-Sirtuin Axis Protects Against Chronic Doxorubicin-Induced Subclinical Renal Tubular Injury Associated with Restoration of Mitochondrial Homeostasis and Suppression of Inflammation. | European journal of pharmacology | [43139255](https://pubmed.ncbi.nlm.nih.gov/43139255/) | Activation of the NAD(+)-Sirtuin Axis Protects Against Chron... |
+| 2026 Dec 4 | Endometriosis Chronic Pain Phenotypes and Nicotinamide Adenine Dinucleotide (NAD+) Metabolism: A Scoping Review. | The journal of pain | [43139149](https://pubmed.ncbi.nlm.nih.gov/43139149/) | Endometriosis Chronic Pain Phenotypes and Nicotinamide Adeni... |
+| 2026 Dec | Abstract Supplement: Basic Science and Pathogenesis. | Alzheimer's & dementia : the journal of the Alzheimer's Association | [43137346](https://pubmed.ncbi.nlm.nih.gov/43137346/) | Abstract Supplement: Basic Science and Pathogenesis. |
+| 2026 Dec | Abstract Supplement: Basic Science and Pathogenesis. | Alzheimer's & dementia : the journal of the Alzheimer's Association | [43136979](https://pubmed.ncbi.nlm.nih.gov/43136979/) | Abstract Supplement: Basic Science and Pathogenesis. |
+| 2026 Dec | Abstract Supplement: Basic Science and Pathogenesis. | Alzheimer's & dementia : the journal of the Alzheimer's Association | [43136955](https://pubmed.ncbi.nlm.nih.gov/43136955/) | Abstract Supplement: Basic Science and Pathogenesis. |
 
 ### 尿石素 A 与线粒体自噬
 
@@ -61,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-04 | 自动生成*
+*最后更新：2026-12-05 | 自动生成*
