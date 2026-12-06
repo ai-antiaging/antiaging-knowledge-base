@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-05 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-06 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,21 +15,21 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Dec 4 | The Role of Iron in Ischemia-Reperfusion Injury: Underlying Mechanisms and Therapeutic Targets in Kidney Transplantation. | American journal of transplantation : official journal of the American Society of Transplantation and the American Society of Transplant Surgeons | [43139209](https://pubmed.ncbi.nlm.nih.gov/43139209/) | The Role of Iron in Ischemia-Reperfusion Injury: Underlying ... |
-| 2026 Dec 4 | Endometriosis Chronic Pain Phenotypes and Nicotinamide Adenine Dinucleotide (NAD+) Metabolism: A Scoping Review. | The journal of pain | [43139149](https://pubmed.ncbi.nlm.nih.gov/43139149/) | Endometriosis Chronic Pain Phenotypes and Nicotinamide Adeni... |
-| 2026 Dec 4 | NOX2 and NOX4 dysregulation in skeletal muscle during aging and disease: Exercise-induced redox remodeling and functional implications. | Free radical biology & medicine | [43139108](https://pubmed.ncbi.nlm.nih.gov/43139108/) | NOX2 and NOX4 dysregulation in skeletal muscle during aging ... |
-| 2026 Dec 4 | Senolytic UBX1325 (foselutoclax) in diabetic macular edema: the ASPIRE phase 2b trial. | Aging | [43139071](https://pubmed.ncbi.nlm.nih.gov/43139071/) | Senolytic UBX1325 (foselutoclax) in diabetic macular edema: ... |
-| 2026 Dec 3 | Retraction of: Genetical modification on adipose-derived stem cells facilitates facial nerve regeneration. | Aging | [43139060](https://pubmed.ncbi.nlm.nih.gov/43139060/) | Retraction of: Genetical modification on adipose-derived ste... |
+| 2027 Jan 1 | Antioxidant and anti-skin aging effects of gelatins from different sources: Evidence from in vitro and in vivo studies. | Food research international (Ottawa, Ont.) | [43143400](https://pubmed.ncbi.nlm.nih.gov/43143400/) | Antioxidant and anti-skin aging effects of gelatins from dif... |
+| 2026 Dec 5 | The TRIM family in cardiovascular ageing and disease: ubiquitin signalling, cellular homeostasis, and translational perspectives. | Ageing research reviews | [43143227](https://pubmed.ncbi.nlm.nih.gov/43143227/) | The TRIM family in cardiovascular ageing and disease: ubiqui... |
+| 2026 Dec 5 | Myeloid CD38 drives NAD(+) decline and ovarian dysfunction during aging. | Molecular metabolism | [43143144](https://pubmed.ncbi.nlm.nih.gov/43143144/) | Myeloid CD38 drives NAD(+) decline and ovarian dysfunction d... |
+| 2026 Nov 30 | Plasma proteomic biomarker-assisted diagnosis and prognosis of acute aortic dissection. | Atherosclerosis | [43142942](https://pubmed.ncbi.nlm.nih.gov/43142942/) | Plasma proteomic biomarker-assisted diagnosis and prognosis ... |
+| 2026 Dec 5 | NATURE-US: The Natural History of Antifungal Therapy Failure in Invasive Candidiasis in the United States (MSG-16). | Clinical infectious diseases : an official publication of the Infectious Diseases Society of America | [43142699](https://pubmed.ncbi.nlm.nih.gov/43142699/) | NATURE-US: The Natural History of Antifungal Therapy Failure... |
 
 ### NAD+ 与线粒体
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
+| 2026 Dec 5 | Myeloid CD38 drives NAD(+) decline and ovarian dysfunction during aging. | Molecular metabolism | [43143144](https://pubmed.ncbi.nlm.nih.gov/43143144/) | Myeloid CD38 drives NAD(+) decline and ovarian dysfunction d... |
+| 2026 | Targeting mitochondrial dysfunction with HSP70 modulators for neuroprotection in experimental traumatic brain injury combined with acoustic barotrauma. | Frontiers in neuroscience | [43140513](https://pubmed.ncbi.nlm.nih.gov/43140513/) | Targeting mitochondrial dysfunction with HSP70 modulators fo... |
 | 2026 Dec 4 | Activation of the NAD(+)-Sirtuin Axis Protects Against Chronic Doxorubicin-Induced Subclinical Renal Tubular Injury Associated with Restoration of Mitochondrial Homeostasis and Suppression of Inflammation. | European journal of pharmacology | [43139255](https://pubmed.ncbi.nlm.nih.gov/43139255/) | Activation of the NAD(+)-Sirtuin Axis Protects Against Chron... |
 | 2026 Dec 4 | Endometriosis Chronic Pain Phenotypes and Nicotinamide Adenine Dinucleotide (NAD+) Metabolism: A Scoping Review. | The journal of pain | [43139149](https://pubmed.ncbi.nlm.nih.gov/43139149/) | Endometriosis Chronic Pain Phenotypes and Nicotinamide Adeni... |
 | 2026 Dec | Abstract Supplement: Basic Science and Pathogenesis. | Alzheimer's & dementia : the journal of the Alzheimer's Association | [43137346](https://pubmed.ncbi.nlm.nih.gov/43137346/) | Abstract Supplement: Basic Science and Pathogenesis. |
-| 2026 Dec | Abstract Supplement: Basic Science and Pathogenesis. | Alzheimer's & dementia : the journal of the Alzheimer's Association | [43136979](https://pubmed.ncbi.nlm.nih.gov/43136979/) | Abstract Supplement: Basic Science and Pathogenesis. |
-| 2026 Dec | Abstract Supplement: Basic Science and Pathogenesis. | Alzheimer's & dementia : the journal of the Alzheimer's Association | [43136955](https://pubmed.ncbi.nlm.nih.gov/43136955/) | Abstract Supplement: Basic Science and Pathogenesis. |
 
 ### 尿石素 A 与线粒体自噬
 
@@ -61,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-05 | 自动生成*
+*最后更新：2026-12-06 | 自动生成*
