@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-06 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-07 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,11 +15,11 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2027 Jan 1 | Antioxidant and anti-skin aging effects of gelatins from different sources: Evidence from in vitro and in vivo studies. | Food research international (Ottawa, Ont.) | [43143400](https://pubmed.ncbi.nlm.nih.gov/43143400/) | Antioxidant and anti-skin aging effects of gelatins from dif... |
-| 2026 Dec 5 | The TRIM family in cardiovascular ageing and disease: ubiquitin signalling, cellular homeostasis, and translational perspectives. | Ageing research reviews | [43143227](https://pubmed.ncbi.nlm.nih.gov/43143227/) | The TRIM family in cardiovascular ageing and disease: ubiqui... |
-| 2026 Dec 5 | Myeloid CD38 drives NAD(+) decline and ovarian dysfunction during aging. | Molecular metabolism | [43143144](https://pubmed.ncbi.nlm.nih.gov/43143144/) | Myeloid CD38 drives NAD(+) decline and ovarian dysfunction d... |
-| 2026 Nov 30 | Plasma proteomic biomarker-assisted diagnosis and prognosis of acute aortic dissection. | Atherosclerosis | [43142942](https://pubmed.ncbi.nlm.nih.gov/43142942/) | Plasma proteomic biomarker-assisted diagnosis and prognosis ... |
-| 2026 Dec 5 | NATURE-US: The Natural History of Antifungal Therapy Failure in Invasive Candidiasis in the United States (MSG-16). | Clinical infectious diseases : an official publication of the Infectious Diseases Society of America | [43142699](https://pubmed.ncbi.nlm.nih.gov/43142699/) | NATURE-US: The Natural History of Antifungal Therapy Failure... |
+| 2026 Dec | Natural Compound Ligstroside Ameliorates Age-Related Conditions and Improves Healthspan in Mice and Caenorhabditis elegans. | Aging cell | [43145035](https://pubmed.ncbi.nlm.nih.gov/43145035/) | Natural Compound Ligstroside Ameliorates Age-Related Conditi... |
+| 2026 Dec | Increased Telomere Mobility in Progeria Is Restored by Isoprenylcysteine Carboxyl Methyltransferase Inhibition. | Aging cell | [43144994](https://pubmed.ncbi.nlm.nih.gov/43144994/) | Increased Telomere Mobility in Progeria Is Restored by Isopr... |
+| 2026 Nov | Transcription of Telomeric Repeats during Drosophila Oogenesis and Its Critical Role in Early Development. | Biochemistry. Biokhimiia | [43144896](https://pubmed.ncbi.nlm.nih.gov/43144896/) | Transcription of Telomeric Repeats during Drosophila Oogenes... |
+| 2026 Dec 6 | Long-term psychotherapy outcomes in Late-Life Depression. | Journal of affective disorders | [43144735](https://pubmed.ncbi.nlm.nih.gov/43144735/) | Long-term psychotherapy outcomes in Late-Life Depression. |
+| 2026 Dec 6 | Is fibromyalgia an autoimmune disease? A case for stress-induced functional autoimmune amplification. | Autoimmunity reviews | [43144726](https://pubmed.ncbi.nlm.nih.gov/43144726/) | Is fibromyalgia an autoimmune disease? A case for stress-ind... |
 
 ### NAD+ 与线粒体
 
@@ -61,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-06 | 自动生成*
+*最后更新：2026-12-07 | 自动生成*
