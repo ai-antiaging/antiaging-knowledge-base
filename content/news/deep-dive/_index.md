@@ -13,6 +13,9 @@ draft: false
 
 ## 最新解读
 
+- **[Effects of nanoemulgel formulated with spent medium from SHED on TGF-β1 and bFGF expression in oral wound healing.](./2026-12-08-weekly/)** — 2026年12月08日
+  - *Journal of Taibah University Medical Sciences* · PMID: 43150978
+
 - **[Skeletal Muscle Adiposity and Contractile Volume Are Associated With Muscle Strength and Unravel New Clues to Muscle Aging.](./2026-12-01-weekly/)** — 2026年12月01日
   - *Aging cell* · PMID: 43117192
 
