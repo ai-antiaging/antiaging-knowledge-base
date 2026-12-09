@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-08 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-09 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,11 +15,11 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Dec 7 | Receptor-directed lysosome-targeting lipid nanoparticles enable accelerated mRNA delivery and enhanced cancer vaccine efficacy. | Journal of controlled release : official journal of the Controlled Release Society | [43148862](https://pubmed.ncbi.nlm.nih.gov/43148862/) | Receptor-directed lysosome-targeting lipid nanoparticles ena... |
-| 2026 Dec 7 | Ovarian Aging Through the Lens of the Somatic Compartment, from Drosophila to Mammals. | Mechanisms of ageing and development | [43148739](https://pubmed.ncbi.nlm.nih.gov/43148739/) | Ovarian Aging Through the Lens of the Somatic Compartment, f... |
-| 2026 Dec 7 | Delayed senolytic therapy enhances functional recovery and reparative responses after spinal cord injury. | Experimental neurology | [43148695](https://pubmed.ncbi.nlm.nih.gov/43148695/) | Delayed senolytic therapy enhances functional recovery and r... |
-| 2026 Dec 7 | UV weathering alters physicochemical properties and oxidative and transcriptomic responses of biodegradable polylactic acid microplastics in Daphnia magna. | Environmental pollution (Barking, Essex : 1987) | [43148665](https://pubmed.ncbi.nlm.nih.gov/43148665/) | UV weathering alters physicochemical properties and oxidativ... |
-| 2026 Dec 7 | Epigenetic Functions of LSD1 Drive Oncogenic Reprogramming of Hepatocellular Carcinoma. | JHEP reports : innovation in hepatology | [43148648](https://pubmed.ncbi.nlm.nih.gov/43148648/) | Epigenetic Functions of LSD1 Drive Oncogenic Reprogramming o... |
+| 2026 Dec 8 | Bidentate Chelation Engineering Enables Intermediate Phase Regulation and Defect Passivation for Perovskite Solar Cells. | Small (Weinheim an der Bergstrasse, Germany) | [43156035](https://pubmed.ncbi.nlm.nih.gov/43156035/) | Bidentate Chelation Engineering Enables Intermediate Phase R... |
+| 2026 Dec 9 | Identification of Sensitive Concentration-Associated Pathways and Cells in Zebrafish Gills upon Sunscreen-Derived Microplastic Exposure. | Environmental science & technology | [43155938](https://pubmed.ncbi.nlm.nih.gov/43155938/) | Identification of Sensitive Concentration-Associated Pathway... |
+| 2026 Dec 8 | Microbial metabolites excite enteric neuronal GPR41-DHX9 signaling to mediate the crosstalk between serotonergic neurons and intestinal stem cells. | Protein & cell | [43155861](https://pubmed.ncbi.nlm.nih.gov/43155861/) | Microbial metabolites excite enteric neuronal GPR41-DHX9 sig... |
+| 2026 Sep 19 | The dual role of fibrinogen in vascular permeability and alveolar senescence reveals its potential as a pharmacological target for asthma. | Cell communication and signaling : CCS | [43155795](https://pubmed.ncbi.nlm.nih.gov/43155795/) | The dual role of fibrinogen in vascular permeability and alv... |
+| 2026 Sep 19 | Force-induced periodontal ligament stem cell extracellular vesicles regulate bone remodeling via miR-122-5p-associated macrophage glycolysis. | Journal of nanobiotechnology | [43155669](https://pubmed.ncbi.nlm.nih.gov/43155669/) | Force-induced periodontal ligament stem cell extracellular v... |
 
 ### NAD+ 与线粒体
 
@@ -48,4 +48,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-08 | 自动生成*
+*最后更新：2026-12-09 | 自动生成*
