@@ -13,6 +13,9 @@ draft: false
 
 ## 最新解读
 
+- **[Platelet Proteotoxic Functional Reprogramming Correlates With Cognitive Performance in Alzheimer Disease.](./2026-12-15-weekly/)** — 2026年12月15日
+  - *Circulation research* · PMID: 43190326
+
 - **[Effects of nanoemulgel formulated with spent medium from SHED on TGF-β1 and bFGF expression in oral wound healing.](./2026-12-08-weekly/)** — 2026年12月08日
   - *Journal of Taibah University Medical Sciences* · PMID: 43150978
 
