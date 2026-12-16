@@ -13,6 +13,7 @@ draft: false
 
 ## 最新快照
 
+- [2026-12-16](/news/snapshots/2026-12-16/)
 - [2026-12-15](/news/snapshots/2026-12-15/)
 - [2026-12-14](/news/snapshots/2026-12-14/)
 - [2026-12-13](/news/snapshots/2026-12-13/)
