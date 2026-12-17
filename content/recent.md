@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-16 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-17 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,11 +15,11 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Oct 22 | Integrated multi-omics reveals a probiotic-enriched microbiome-metabolome axis associated with hPMSC therapeutic effects in Crohn's disease. | Stem cell research & therapy | [43194192](https://pubmed.ncbi.nlm.nih.gov/43194192/) | Integrated multi-omics reveals a probiotic-enriched microbio... |
-| 2026 Sep 26 | Circulating ANGPTL4 predicts CKD and ESKD risk: insights from large-scale proteomics and senescence mechanisms. | Cell & bioscience | [43194191](https://pubmed.ncbi.nlm.nih.gov/43194191/) | Circulating ANGPTL4 predicts CKD and ESKD risk: insights fro... |
-| 2026 Dec | Extracellular Vesicle-Associated circRNAs Restore Mitochondrial Cristae and Mitigate Cellular Senescence via the CREB1-m-AAA-OPA1 Axis. | Journal of extracellular vesicles | [43192098](https://pubmed.ncbi.nlm.nih.gov/43192098/) | Extracellular Vesicle-Associated circRNAs Restore Mitochondr... |
-| 2026 Dec 15 | Nuclear isoleucine catabolism controls histone propionylation and cancer-associated transcription. | Nature metabolism | [43193648](https://pubmed.ncbi.nlm.nih.gov/43193648/) | Nuclear isoleucine catabolism controls histone propionylatio... |
-| 2026 Sep 4 | Evaluating the NFPp10a/NF5310 glioblastoma model as a faithful avatar for screening tumour microenvironment-targeted therapies. | Communications biology | [43193568](https://pubmed.ncbi.nlm.nih.gov/43193568/) | Evaluating the NFPp10a/NF5310 glioblastoma model as a faithf... |
+| 2026 Dec 16 | New insights into the effect of irisin on bone tissue: a multiscale approach. | Bone | [43198895](https://pubmed.ncbi.nlm.nih.gov/43198895/) | New insights into the effect of irisin on bone tissue: a mul... |
+| 2026 Dec 16 | Diagnosing neurodegenerative diseases by label-free 3-D imaging of intestinal samples. | Neurobiology of disease | [43198864](https://pubmed.ncbi.nlm.nih.gov/43198864/) | Diagnosing neurodegenerative diseases by label-free 3-D imag... |
+| 2026 Dec 16 | Enriched environment engages VTA-brainstem dopaminergic circuitry to enhance long-term recognition memory. | Molecules and cells | [43198741](https://pubmed.ncbi.nlm.nih.gov/43198741/) | Enriched environment engages VTA-brainstem dopaminergic circ... |
+| 2026 Dec 16 | Associations between multiple social group membership and epigenetic aging. | Brain, behavior, and immunity | [43198723](https://pubmed.ncbi.nlm.nih.gov/43198723/) | Associations between multiple social group membership and ep... |
+| 2026 Dec 16 | Crosstalk between metabolism and pluripotency in early development, regeneration and aging. | Current opinion in cell biology | [43198230](https://pubmed.ncbi.nlm.nih.gov/43198230/) | Crosstalk between metabolism and pluripotency in early devel... |
 
 ### NAD+ 与线粒体
 
@@ -43,8 +43,11 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ### 亚精胺与自噬
 
-*暂无最新文献*
-
+| 日期 | 标题 | 期刊 | PMID | 关键发现 |
+|------|------|------|------|---------|
+| 2026 Dec | Compartmentalized Spermidine Dynamics in Immune Aging. | European journal of immunology | [43182886](https://pubmed.ncbi.nlm.nih.gov/43182886/) | Compartmentalized Spermidine Dynamics in Immune Aging. |
+| 2026 Dec 10 | Metabolic atlas of mouse spermatogenesis during germ cell development and aging. | The EMBO journal | [43167411](https://pubmed.ncbi.nlm.nih.gov/43167411/) | Metabolic atlas of mouse spermatogenesis during germ cell de... |
+| 2026 Dec 3 | Placental and systemic polyamine metabolism in pregnancy-related disorders: Research and advances. | Placenta | [43154017](https://pubmed.ncbi.nlm.nih.gov/43154017/) | Placental and systemic polyamine metabolism in pregnancy-rel... |
 
 ---
 
@@ -58,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-16 | 自动生成*
+*最后更新：2026-12-17 | 自动生成*
