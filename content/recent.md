@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-17 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-18 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,21 +15,21 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Dec 16 | New insights into the effect of irisin on bone tissue: a multiscale approach. | Bone | [43198895](https://pubmed.ncbi.nlm.nih.gov/43198895/) | New insights into the effect of irisin on bone tissue: a mul... |
-| 2026 Dec 16 | Diagnosing neurodegenerative diseases by label-free 3-D imaging of intestinal samples. | Neurobiology of disease | [43198864](https://pubmed.ncbi.nlm.nih.gov/43198864/) | Diagnosing neurodegenerative diseases by label-free 3-D imag... |
-| 2026 Dec 16 | Enriched environment engages VTA-brainstem dopaminergic circuitry to enhance long-term recognition memory. | Molecules and cells | [43198741](https://pubmed.ncbi.nlm.nih.gov/43198741/) | Enriched environment engages VTA-brainstem dopaminergic circ... |
-| 2026 Dec 16 | Associations between multiple social group membership and epigenetic aging. | Brain, behavior, and immunity | [43198723](https://pubmed.ncbi.nlm.nih.gov/43198723/) | Associations between multiple social group membership and ep... |
-| 2026 Dec 16 | Crosstalk between metabolism and pluripotency in early development, regeneration and aging. | Current opinion in cell biology | [43198230](https://pubmed.ncbi.nlm.nih.gov/43198230/) | Crosstalk between metabolism and pluripotency in early devel... |
+| 2026 Dec | Spatiotemporal Multi-Omics Atlas of the Aging Neuromuscular Junction. | Aging cell | [43206363](https://pubmed.ncbi.nlm.nih.gov/43206363/) | Spatiotemporal Multi-Omics Atlas of the Aging Neuromuscular ... |
+| 2026 Dec | Epigenetic Intelligence: Extending Information Theory of Aging Toward Adaptive Capacity. | Aging cell | [43206346](https://pubmed.ncbi.nlm.nih.gov/43206346/) | Epigenetic Intelligence: Extending Information Theory of Agi... |
+| 2026 Dec 17 | FOXO1-Armored Lung-Targeted CAR-Tregs Rejuvenate Immune Control in COPD. | The European respiratory journal | [43205943](https://pubmed.ncbi.nlm.nih.gov/43205943/) | FOXO1-Armored Lung-Targeted CAR-Tregs Rejuvenate Immune Cont... |
+| 2026 Dec 17 | Terf2ip protects against chondrocyte senescence and osteoarthritis progression by suppressing the MAPK/ERK signaling axis. | Mechanisms of ageing and development | [43205798](https://pubmed.ncbi.nlm.nih.gov/43205798/) | Terf2ip protects against chondrocyte senescence and osteoart... |
+| 2026 Dec 17 | Aqueous extract of Dendrobium officinale alleviates D-galactose-induced brain senescence in mice, and its bioactive flavonoid naringenin attenuates microglial cellular senescence. | Journal of ethnopharmacology | [43205739](https://pubmed.ncbi.nlm.nih.gov/43205739/) | Aqueous extract of Dendrobium officinale alleviates D-galact... |
 
 ### NAD+ 与线粒体
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
+| 2026 Dec 17 | Aqueous extract of Dendrobium officinale alleviates D-galactose-induced brain senescence in mice, and its bioactive flavonoid naringenin attenuates microglial cellular senescence. | Journal of ethnopharmacology | [43205739](https://pubmed.ncbi.nlm.nih.gov/43205739/) | Aqueous extract of Dendrobium officinale alleviates D-galact... |
+| 2026 Dec 17 | Targeting mitochondrial post-translational modification networks in heart failure: pharmacological mechanisms and therapeutic opportunities. | Pharmacological research | [43205520](https://pubmed.ncbi.nlm.nih.gov/43205520/) | Targeting mitochondrial post-translational modification netw... |
+| 2026 Dec 17 | Anaerobic peroxisomes in Neocallimastix lanati retain components of fatty acid β-oxidation. | Current biology : CB | [43205388](https://pubmed.ncbi.nlm.nih.gov/43205388/) | Anaerobic peroxisomes in Neocallimastix lanati retain compon... |
+| 2026 Dec 15 | Chinese Expert Consensus on the Role and Clinical Application of NAD(+) in Aging-Related Diseases (2026 Edition). | Aging medicine (Milton (N.S.W)) | [43201591](https://pubmed.ncbi.nlm.nih.gov/43201591/) | Chinese Expert Consensus on the Role and Clinical Applicatio... |
 | 2026 Dec 15 | Isoflurane and mitochondrial dysfunction impair astrocyte responses to norepinephrine in mice. | British journal of anaesthesia | [43193258](https://pubmed.ncbi.nlm.nih.gov/43193258/) | Isoflurane and mitochondrial dysfunction impair astrocyte re... |
-| 2026 Dec 15 | Buyang Huanwu Decoction Regulates Mitochondrial Function through the Niacin and Nicotinamide Metabolic Pathway to Suppress Vascular Aging and Atherosclerosis. | Journal of ethnopharmacology | [43192758](https://pubmed.ncbi.nlm.nih.gov/43192758/) | Buyang Huanwu Decoction Regulates Mitochondrial Function thr... |
-| 2026 Dec | Sirtuins in Skin Diseases: Mechanistic Insights and Therapeutic Potential. | Experimental dermatology | [43190542](https://pubmed.ncbi.nlm.nih.gov/43190542/) | Sirtuins in Skin Diseases: Mechanistic Insights and Therapeu... |
-| 2026 Dec | Targeting the circadian-aging axis for healthy longevity: Pharmacological opportunities and therapeutic strategies. | Acta pharmaceutica Sinica. B | [43189337](https://pubmed.ncbi.nlm.nih.gov/43189337/) | Targeting the circadian-aging axis for healthy longevity: Ph... |
-| 2026 Dec 14 | Microglial Metabolic Exhaustion in Aging and Alzheimer's Disease: Linking Glycolytic Reprogramming to Lipid-Laden Dysfunction. | Molecular neurobiology | [43187901](https://pubmed.ncbi.nlm.nih.gov/43187901/) | Microglial Metabolic Exhaustion in Aging and Alzheimer's Dis... |
 
 ### 尿石素 A 与线粒体自噬
 
@@ -61,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-17 | 自动生成*
+*最后更新：2026-12-18 | 自动生成*
