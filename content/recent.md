@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-20 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-21 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,11 +15,11 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Dec 17 | Metallothionein expression marks a long-lived, Sca-1+TIGIT- fraction of bone marrow IgA+ plasma cells. | Clinical and experimental immunology | [43213323](https://pubmed.ncbi.nlm.nih.gov/43213323/) | Metallothionein expression marks a long-lived, Sca-1+TIGIT- ... |
-| 2026 Dec | Carboxyl Terminal Modulator Protein Induces Senescence and Inhibits Autophagy in Human iPSCs With or Without APP(E693G) Mutation. | CNS neuroscience & therapeutics | [43213282](https://pubmed.ncbi.nlm.nih.gov/43213282/) | Carboxyl Terminal Modulator Protein Induces Senescence and I... |
-| 2026 Dec 19 | Hydrogen Bond Modulated Dopant‑Free Hole Transport Materials for High‑Performance Perovskite Solar Cells. | Angewandte Chemie (International ed. in English) | [43213259](https://pubmed.ncbi.nlm.nih.gov/43213259/) | Hydrogen Bond Modulated Dopant‑Free Hole Transport Materials... |
-| 2026 Dec | Abstract Supplement: Drug Development. | Alzheimer's & dementia : the journal of the Alzheimer's Association | [43213236](https://pubmed.ncbi.nlm.nih.gov/43213236/) | Abstract Supplement: Drug Development. |
-| 2026 Dec | Abstract Supplement: Drug Development. | Alzheimer's & dementia : the journal of the Alzheimer's Association | [43213218](https://pubmed.ncbi.nlm.nih.gov/43213218/) | Abstract Supplement: Drug Development. |
+| 2026 Nov-Dec | Multi-Omics Analysis Links TGFβ2-Induced SOD2 Loss to Mitochondrial Stress and Senescence-Associated Changes in Trabecular Meshwork Cells. | BioFactors (Oxford, England) | [43218251](https://pubmed.ncbi.nlm.nih.gov/43218251/) | Multi-Omics Analysis Links TGFβ2-Induced SOD2 Loss to Mitoch... |
+| 2026 Dec 20 | Premature Accumulation of Senescent Fibroblasts in Early-Onset Colorectal Cancer Promotes Progression via METTL1-Dependent m(7)G Reprogramming. | Advanced science (Weinheim, Baden-Wurttemberg, Germany) | [43218185](https://pubmed.ncbi.nlm.nih.gov/43218185/) | Premature Accumulation of Senescent Fibroblasts in Early-Ons... |
+| 2026 Dec | "Oral Mesenchymal Stem Cells in the Aging Microenvironment: Rethinking Bone Regeneration Strategies in Geriatric Dentistry". | Clinical and experimental dental research | [43217808](https://pubmed.ncbi.nlm.nih.gov/43217808/) | "Oral Mesenchymal Stem Cells in the Aging Microenvironment: ... |
+| 2027 Mar | A gradient-stiffness substrate model reveals matrix elasticity as a key regulator of hiPSC-cardiomyocyte maturation. | Regenerative therapy | [43217439](https://pubmed.ncbi.nlm.nih.gov/43217439/) | A gradient-stiffness substrate model reveals matrix elastici... |
+| 2026 Dec 19 | Targeting TREM2 in Alzheimer's disease: from pathogenic mechanisms to natural product-derived therapeutic interventions. | Translational neurodegeneration | [43216927](https://pubmed.ncbi.nlm.nih.gov/43216927/) | Targeting TREM2 in Alzheimer's disease: from pathogenic mech... |
 
 ### NAD+ 与线粒体
 
@@ -48,4 +48,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-20 | 自动生成*
+*最后更新：2026-12-21 | 自动生成*
