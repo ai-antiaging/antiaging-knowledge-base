@@ -13,6 +13,9 @@ draft: false
 
 ## 最新解读
 
+- **[Modeling and Evaluation of Deep Vein Thrombosis Using the Lattice Boltzmann Method.](./2026-12-22-weekly/)** — 2026年12月22日
+  - *Mathematical biosciences* · PMID: 43223519
+
 - **[Platelet Proteotoxic Functional Reprogramming Correlates With Cognitive Performance in Alzheimer Disease.](./2026-12-15-weekly/)** — 2026年12月15日
   - *Circulation research* · PMID: 43190326
 
