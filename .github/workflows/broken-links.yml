@@ -16,9 +16,14 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          # 与 hugo.yml 保持一致：'latest' 升级后 languageCode 配置被移除，构建直接失败
+          hugo-version: '0.170.1'
           extended: true
-      
+
+      # 与 hugo.yml 一致：构建前归一化 front matter，避免论文标题里的引号阻断构建
+      - name: Normalize front matter
+        run: python3 scripts/fix-frontmatter.py content
+
       - name: Build
         run: hugo -D --minify
       
