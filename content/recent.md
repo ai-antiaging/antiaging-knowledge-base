@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-23 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-24 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,21 +15,21 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Dec 22 | Antibody targeting of protein damage and senescence in aging. | Pharmacological research | [43228339](https://pubmed.ncbi.nlm.nih.gov/43228339/) | Antibody targeting of protein damage and senescence in aging... |
-| 2026 Dec 22 | AI-assisted multi-omics personalized nutrition: Implications for metabolic health, inflammaging, and cellular senescence: A systematic review. | Experimental gerontology | [43228228](https://pubmed.ncbi.nlm.nih.gov/43228228/) | AI-assisted multi-omics personalized nutrition: Implications... |
-| 2026 Dec 22 | Methylene blue drives futile NAD(P)H oxidation, H(2)O(2) generation, and cytotoxicity. | The Journal of biological chemistry | [43228201](https://pubmed.ncbi.nlm.nih.gov/43228201/) | Methylene blue drives futile NAD(P)H oxidation, H(2)O(2) gen... |
-| 2026 Dec 22 | An acidic triterpenoid-enriched fraction of Ganoderma lucidum ameliorates cognitive deficits and modulates neuroinflammatory and synaptic markers in 5×FAD mice. | Journal of ethnopharmacology | [43228160](https://pubmed.ncbi.nlm.nih.gov/43228160/) | An acidic triterpenoid-enriched fraction of Ganoderma lucidu... |
-| 2026 Dec 22 | The aging characteristics of metabolism exhibit organ-specific uniqueness. | Journal of advanced research | [43228099](https://pubmed.ncbi.nlm.nih.gov/43228099/) | The aging characteristics of metabolism exhibit organ-specif... |
+| 2026 Dec 23 | The pharmacological inhibition of ATR kinase activity as tool in experimental epilepsies. | British journal of pharmacology | [43234797](https://pubmed.ncbi.nlm.nih.gov/43234797/) | The pharmacological inhibition of ATR kinase activity as too... |
+| 2026 Dec 21 | EndoAge atlas: non-linear dynamics of endothelial aging reveal organ-specific vascular trajectories in mice. | Aging | [43234594](https://pubmed.ncbi.nlm.nih.gov/43234594/) | EndoAge atlas: non-linear dynamics of endothelial aging reve... |
+| 2027 Jan 30 | Strain-dependent bioactivities of postbiotic extracts and their protective effects against UVB-induced skin photoaging. | Food research international (Ottawa, Ont.) | [43234482](https://pubmed.ncbi.nlm.nih.gov/43234482/) | Strain-dependent bioactivities of postbiotic extracts and th... |
+| 2026 Dec 23 | The Immune System as a Candidate Central Hub for SASP-Associated Multi-Organ Dysfunction in PICS: A Hypothesis-Driven Mechanistic Review. | Ageing research reviews | [43234276](https://pubmed.ncbi.nlm.nih.gov/43234276/) | The Immune System as a Candidate Central Hub for SASP-Associ... |
+| 2026 Dec 23 | Defining four phenotypically unique megakaryocyte progenitor subpopulations with age-dependent frequencies. | Experimental hematology | [43234178](https://pubmed.ncbi.nlm.nih.gov/43234178/) | Defining four phenotypically unique megakaryocyte progenitor... |
 
 ### NAD+ 与线粒体
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
+| 2026 Nov | Selling Longevity: A Narrative Review of the Gap Between the Evidence of 'Anti-ageing' and Commercial Claims. | Cureus | [43230324](https://pubmed.ncbi.nlm.nih.gov/43230324/) | Selling Longevity: A Narrative Review of the Gap Between the... |
 | 2026 Dec 22 | Methylene blue drives futile NAD(P)H oxidation, H(2)O(2) generation, and cytotoxicity. | The Journal of biological chemistry | [43228201](https://pubmed.ncbi.nlm.nih.gov/43228201/) | Methylene blue drives futile NAD(P)H oxidation, H(2)O(2) gen... |
 | 2026 Dec 22 | NAD boosting by CD38 inhibition drives reversal of a pathological vicious cycle of intracrine activity and inflammation in eyelid meibomian gland involution. | eLife | [43226184](https://pubmed.ncbi.nlm.nih.gov/43226184/) | NAD boosting by CD38 inhibition drives reversal of a patholo... |
 | 2027 Apr | Machine learning and single-cell approaches identify an NAD metabolism-related signature for predicting immunotherapy outcomes. | Genes & diseases | [43225091](https://pubmed.ncbi.nlm.nih.gov/43225091/) | Machine learning and single-cell approaches identify an NAD ... |
 | 2026 Dec 19 | Mitochondrial sirtuin 7 acts as a desuccinylase fueling metabolic dysregulation and kidney fibrosis. | Redox biology | [43223004](https://pubmed.ncbi.nlm.nih.gov/43223004/) | Mitochondrial sirtuin 7 acts as a desuccinylase fueling meta... |
-| 2026 Dec 19 | ADP-ribosylation as a rheostat of brain aging and age-related neurodegeneration. | Ageing research reviews | [43216719](https://pubmed.ncbi.nlm.nih.gov/43216719/) | ADP-ribosylation as a rheostat of brain aging and age-relate... |
 
 ### 尿石素 A 与线粒体自噬
 
@@ -61,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-23 | 自动生成*
+*最后更新：2026-12-24 | 自动生成*
