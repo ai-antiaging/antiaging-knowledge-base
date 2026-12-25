@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-24 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-25 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,21 +15,21 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Dec 23 | The pharmacological inhibition of ATR kinase activity as tool in experimental epilepsies. | British journal of pharmacology | [43234797](https://pubmed.ncbi.nlm.nih.gov/43234797/) | The pharmacological inhibition of ATR kinase activity as too... |
-| 2026 Dec 21 | EndoAge atlas: non-linear dynamics of endothelial aging reveal organ-specific vascular trajectories in mice. | Aging | [43234594](https://pubmed.ncbi.nlm.nih.gov/43234594/) | EndoAge atlas: non-linear dynamics of endothelial aging reve... |
-| 2027 Jan 30 | Strain-dependent bioactivities of postbiotic extracts and their protective effects against UVB-induced skin photoaging. | Food research international (Ottawa, Ont.) | [43234482](https://pubmed.ncbi.nlm.nih.gov/43234482/) | Strain-dependent bioactivities of postbiotic extracts and th... |
-| 2026 Dec 23 | The Immune System as a Candidate Central Hub for SASP-Associated Multi-Organ Dysfunction in PICS: A Hypothesis-Driven Mechanistic Review. | Ageing research reviews | [43234276](https://pubmed.ncbi.nlm.nih.gov/43234276/) | The Immune System as a Candidate Central Hub for SASP-Associ... |
-| 2026 Dec 23 | Defining four phenotypically unique megakaryocyte progenitor subpopulations with age-dependent frequencies. | Experimental hematology | [43234178](https://pubmed.ncbi.nlm.nih.gov/43234178/) | Defining four phenotypically unique megakaryocyte progenitor... |
+| 2026 Dec 24 | Multifunctional Interfacial Polymerization Enables Champion Efficiency Over 27% in Inverted Perovskite Solar Cells. | Advanced materials (Deerfield Beach, Fla.) | [43241234](https://pubmed.ncbi.nlm.nih.gov/43241234/) | Multifunctional Interfacial Polymerization Enables Champion ... |
+| 2026 Dec 24 | Spermidine increases thymic cellularity and improves anti-CD45RB/anti-CD40L-induced islet allograft survival in aged mice. | American journal of transplantation : official journal of the American Society of Transplantation and the American Society of Transplant Surgeons | [43240864](https://pubmed.ncbi.nlm.nih.gov/43240864/) | Spermidine increases thymic cellularity and improves anti-CD... |
+| 2026 Dec 24 | It's about time: Circadian dysregulation as a hallmark of aging. | Cell metabolism | [43240568](https://pubmed.ncbi.nlm.nih.gov/43240568/) | It's about time: Circadian dysregulation as a hallmark of ag... |
+| 2026 Dec 24 | Caloric restriction in primates identifies AHSG as an endogenous geroprotective mimetic. | Cell metabolism | [43240566](https://pubmed.ncbi.nlm.nih.gov/43240566/) | Caloric restriction in primates identifies AHSG as an endoge... |
+| 2026 Dec 20 | Deciphering side-chain composition-dependent order-disorder in π-conjugated dipeptide assemblies. | Journal of colloid and interface science | [43240176](https://pubmed.ncbi.nlm.nih.gov/43240176/) | Deciphering side-chain composition-dependent order-disorder ... |
 
 ### NAD+ 与线粒体
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
+| 2026 Dec 9 | Glutamine Alleviates Hydrogen Peroxide-Induced Apoptosis in IPEC-J2 Cells by Inhibiting YAP Phosphorylation. | Cells | [43238144](https://pubmed.ncbi.nlm.nih.gov/43238144/) | Glutamine Alleviates Hydrogen Peroxide-Induced Apoptosis in ... |
+| 2026 Dec 18 | Effects of Nicotinamide Mononucleotide on Osteogenic Differentiation and Mineralization of Bone Marrow Stromal Cells from Senescence-Accelerated Mouse Prone 6. | Dentistry journal | [43237749](https://pubmed.ncbi.nlm.nih.gov/43237749/) | Effects of Nicotinamide Mononucleotide on Osteogenic Differe... |
+| 2026 | Mechanisms underlying the transition from acute kidney injury to chronic kidney disease: pathogenesis and therapeutic opportunities. | Frontiers in physiology | [43236500](https://pubmed.ncbi.nlm.nih.gov/43236500/) | Mechanisms underlying the transition from acute kidney injur... |
+| 2026 Dec 23 | Multichamber O(3)-to-O(2) Catalytic Hydrogel Microspheres Modulate Lipid-Mitochondrial Metabolism for Bone Regeneration. | Advanced healthcare materials | [43235586](https://pubmed.ncbi.nlm.nih.gov/43235586/) | Multichamber O(3)-to-O(2) Catalytic Hydrogel Microspheres Mo... |
 | 2026 Nov | Selling Longevity: A Narrative Review of the Gap Between the Evidence of 'Anti-ageing' and Commercial Claims. | Cureus | [43230324](https://pubmed.ncbi.nlm.nih.gov/43230324/) | Selling Longevity: A Narrative Review of the Gap Between the... |
-| 2026 Dec 22 | Methylene blue drives futile NAD(P)H oxidation, H(2)O(2) generation, and cytotoxicity. | The Journal of biological chemistry | [43228201](https://pubmed.ncbi.nlm.nih.gov/43228201/) | Methylene blue drives futile NAD(P)H oxidation, H(2)O(2) gen... |
-| 2026 Dec 22 | NAD boosting by CD38 inhibition drives reversal of a pathological vicious cycle of intracrine activity and inflammation in eyelid meibomian gland involution. | eLife | [43226184](https://pubmed.ncbi.nlm.nih.gov/43226184/) | NAD boosting by CD38 inhibition drives reversal of a patholo... |
-| 2027 Apr | Machine learning and single-cell approaches identify an NAD metabolism-related signature for predicting immunotherapy outcomes. | Genes & diseases | [43225091](https://pubmed.ncbi.nlm.nih.gov/43225091/) | Machine learning and single-cell approaches identify an NAD ... |
-| 2026 Dec 19 | Mitochondrial sirtuin 7 acts as a desuccinylase fueling metabolic dysregulation and kidney fibrosis. | Redox biology | [43223004](https://pubmed.ncbi.nlm.nih.gov/43223004/) | Mitochondrial sirtuin 7 acts as a desuccinylase fueling meta... |
 
 ### 尿石素 A 与线粒体自噬
 
@@ -43,11 +43,8 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ### 亚精胺与自噬
 
-| 日期 | 标题 | 期刊 | PMID | 关键发现 |
-|------|------|------|------|---------|
-| 2026 Dec | Compartmentalized Spermidine Dynamics in Immune Aging. | European journal of immunology | [43182886](https://pubmed.ncbi.nlm.nih.gov/43182886/) | Compartmentalized Spermidine Dynamics in Immune Aging. |
-| 2026 Dec 10 | Metabolic atlas of mouse spermatogenesis during germ cell development and aging. | The EMBO journal | [43167411](https://pubmed.ncbi.nlm.nih.gov/43167411/) | Metabolic atlas of mouse spermatogenesis during germ cell de... |
-| 2026 Dec 3 | Placental and systemic polyamine metabolism in pregnancy-related disorders: Research and advances. | Placenta | [43154017](https://pubmed.ncbi.nlm.nih.gov/43154017/) | Placental and systemic polyamine metabolism in pregnancy-rel... |
+*暂无最新文献*
+
 
 ---
 
@@ -61,4 +58,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-24 | 自动生成*
+*最后更新：2026-12-25 | 自动生成*
