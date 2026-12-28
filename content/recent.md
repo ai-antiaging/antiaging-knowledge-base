@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-27 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-28 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,11 +15,11 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
+| 2026 | Clonal Evolution in Cancer and Normal Tissues. | The Keio journal of medicine | [43243940](https://pubmed.ncbi.nlm.nih.gov/43243940/) | Clonal Evolution in Cancer and Normal Tissues. |
+| 2026 | Molecular Chaperones in Protein Folding and Proteome Health. | The Keio journal of medicine | [43243939](https://pubmed.ncbi.nlm.nih.gov/43243939/) | Molecular Chaperones in Protein Folding and Proteome Health. |
+| 2026 Dec 26 | Synergistic Buried-Interface Reinforcement and Crystallization Modulation Enabled by 4-(Aminomethyl)benzenesulfonamide Acetate for Perovskite Solar Cells and Modules. | Angewandte Chemie (International ed. in English) | [43243514](https://pubmed.ncbi.nlm.nih.gov/43243514/) | Synergistic Buried-Interface Reinforcement and Crystallizati... |
 | 2026 Dec 26 | Aging off the grid: selective age-dependent neuronal vulnerability in the entorhinal cortex. | Trends in neurosciences | [43243450](https://pubmed.ncbi.nlm.nih.gov/43243450/) | Aging off the grid: selective age-dependent neuronal vulnera... |
 | 2027 Jan 1 | A novel galactoarabinoglucan from Astragalus membranaceus inhibits pancreatic cancer cell growth as a potential senolytic by targeting G3BP1 and suppressing mTOR/4EBP1 signaling. | Carbohydrate polymers | [43243382](https://pubmed.ncbi.nlm.nih.gov/43243382/) | A novel galactoarabinoglucan from Astragalus membranaceus in... |
-| 2026 Dec 26 | Effects of previous infections on asthma phenotypes and immune responses across age groups of mice. | Experimental gerontology | [43243135](https://pubmed.ncbi.nlm.nih.gov/43243135/) | Effects of previous infections on asthma phenotypes and immu... |
-| 2026 Dec 24 | Metformin alleviates placental senescence to prevent early-onset preeclampsia involving the NAMPT-NAD(+)-SIRT1 axis. | Placenta | [43242845](https://pubmed.ncbi.nlm.nih.gov/43242845/) | Metformin alleviates placental senescence to prevent early-o... |
-| 2026 Dec 26 | Insights into chemical modifications of modified alginate for cardiovascular disease and tissue engineering. | Journal of biomaterials science. Polymer edition | [43242571](https://pubmed.ncbi.nlm.nih.gov/43242571/) | Insights into chemical modifications of modified alginate fo... |
 
 ### NAD+ 与线粒体
 
@@ -61,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-27 | 自动生成*
+*最后更新：2026-12-28 | 自动生成*
