@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-28 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-29 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,21 +15,21 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 | Clonal Evolution in Cancer and Normal Tissues. | The Keio journal of medicine | [43243940](https://pubmed.ncbi.nlm.nih.gov/43243940/) | Clonal Evolution in Cancer and Normal Tissues. |
-| 2026 | Molecular Chaperones in Protein Folding and Proteome Health. | The Keio journal of medicine | [43243939](https://pubmed.ncbi.nlm.nih.gov/43243939/) | Molecular Chaperones in Protein Folding and Proteome Health. |
-| 2026 Dec 26 | Synergistic Buried-Interface Reinforcement and Crystallization Modulation Enabled by 4-(Aminomethyl)benzenesulfonamide Acetate for Perovskite Solar Cells and Modules. | Angewandte Chemie (International ed. in English) | [43243514](https://pubmed.ncbi.nlm.nih.gov/43243514/) | Synergistic Buried-Interface Reinforcement and Crystallizati... |
-| 2026 Dec 26 | Aging off the grid: selective age-dependent neuronal vulnerability in the entorhinal cortex. | Trends in neurosciences | [43243450](https://pubmed.ncbi.nlm.nih.gov/43243450/) | Aging off the grid: selective age-dependent neuronal vulnera... |
-| 2027 Jan 1 | A novel galactoarabinoglucan from Astragalus membranaceus inhibits pancreatic cancer cell growth as a potential senolytic by targeting G3BP1 and suppressing mTOR/4EBP1 signaling. | Carbohydrate polymers | [43243382](https://pubmed.ncbi.nlm.nih.gov/43243382/) | A novel galactoarabinoglucan from Astragalus membranaceus in... |
+| 2026 Dec 22 | The challenges of extending human lifespan beyond the biological clock. | Aging | [43250215](https://pubmed.ncbi.nlm.nih.gov/43250215/) | The challenges of extending human lifespan beyond the biolog... |
+| 2027 Jan 5 | SLAMing cellular senescence in organismal aging. | Proceedings of the National Academy of Sciences of the United States of America | [43250202](https://pubmed.ncbi.nlm.nih.gov/43250202/) | SLAMing cellular senescence in organismal aging. |
+| 2027 Jan 5 | ABCA7 deficiency compromises astrocytic lipid homeostasis and impairs neuronal support. | Proceedings of the National Academy of Sciences of the United States of America | [43250191](https://pubmed.ncbi.nlm.nih.gov/43250191/) | ABCA7 deficiency compromises astrocytic lipid homeostasis an... |
+| 2026 | The normal thymus from conception to old age: a narrative review. | Mediastinum (Hong Kong, China) | [43249907](https://pubmed.ncbi.nlm.nih.gov/43249907/) | The normal thymus from conception to old age: a narrative re... |
+| 2026 Dec 20 | Isolation of the Stromal Vascular Fraction From Aged Mouse Inguinal White Adipose Tissue and Subsequent Differentiation Into Beige Adipocytes. | Bio-protocol | [43249807](https://pubmed.ncbi.nlm.nih.gov/43249807/) | Isolation of the Stromal Vascular Fraction From Aged Mouse I... |
 
 ### NAD+ 与线粒体
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
+| 2026 | Microbiota-mitochondria crosstalk in osteoarthritis: metabolite-mediated regulation of chondrocyte epigenetics and bioenergetics. | Frontiers in endocrinology | [43246309](https://pubmed.ncbi.nlm.nih.gov/43246309/) | Microbiota-mitochondria crosstalk in osteoarthritis: metabol... |
 | 2026 Dec 24 | Metformin alleviates placental senescence to prevent early-onset preeclampsia involving the NAMPT-NAD(+)-SIRT1 axis. | Placenta | [43242845](https://pubmed.ncbi.nlm.nih.gov/43242845/) | Metformin alleviates placental senescence to prevent early-o... |
 | 2026 Dec 9 | Glutamine Alleviates Hydrogen Peroxide-Induced Apoptosis in IPEC-J2 Cells by Inhibiting YAP Phosphorylation. | Cells | [43238144](https://pubmed.ncbi.nlm.nih.gov/43238144/) | Glutamine Alleviates Hydrogen Peroxide-Induced Apoptosis in ... |
 | 2026 Dec 18 | Effects of Nicotinamide Mononucleotide on Osteogenic Differentiation and Mineralization of Bone Marrow Stromal Cells from Senescence-Accelerated Mouse Prone 6. | Dentistry journal | [43237749](https://pubmed.ncbi.nlm.nih.gov/43237749/) | Effects of Nicotinamide Mononucleotide on Osteogenic Differe... |
 | 2026 | Mechanisms underlying the transition from acute kidney injury to chronic kidney disease: pathogenesis and therapeutic opportunities. | Frontiers in physiology | [43236500](https://pubmed.ncbi.nlm.nih.gov/43236500/) | Mechanisms underlying the transition from acute kidney injur... |
-| 2026 Dec 23 | Multichamber O(3)-to-O(2) Catalytic Hydrogel Microspheres Modulate Lipid-Mitochondrial Metabolism for Bone Regeneration. | Advanced healthcare materials | [43235586](https://pubmed.ncbi.nlm.nih.gov/43235586/) | Multichamber O(3)-to-O(2) Catalytic Hydrogel Microspheres Mo... |
 
 ### 尿石素 A 与线粒体自噬
 
@@ -61,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-28 | 自动生成*
+*最后更新：2026-12-29 | 自动生成*
