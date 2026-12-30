@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-29 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-30 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,21 +15,16 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Dec 22 | The challenges of extending human lifespan beyond the biological clock. | Aging | [43250215](https://pubmed.ncbi.nlm.nih.gov/43250215/) | The challenges of extending human lifespan beyond the biolog... |
-| 2027 Jan 5 | SLAMing cellular senescence in organismal aging. | Proceedings of the National Academy of Sciences of the United States of America | [43250202](https://pubmed.ncbi.nlm.nih.gov/43250202/) | SLAMing cellular senescence in organismal aging. |
-| 2027 Jan 5 | ABCA7 deficiency compromises astrocytic lipid homeostasis and impairs neuronal support. | Proceedings of the National Academy of Sciences of the United States of America | [43250191](https://pubmed.ncbi.nlm.nih.gov/43250191/) | ABCA7 deficiency compromises astrocytic lipid homeostasis an... |
-| 2026 | The normal thymus from conception to old age: a narrative review. | Mediastinum (Hong Kong, China) | [43249907](https://pubmed.ncbi.nlm.nih.gov/43249907/) | The normal thymus from conception to old age: a narrative re... |
-| 2026 Dec 20 | Isolation of the Stromal Vascular Fraction From Aged Mouse Inguinal White Adipose Tissue and Subsequent Differentiation Into Beige Adipocytes. | Bio-protocol | [43249807](https://pubmed.ncbi.nlm.nih.gov/43249807/) | Isolation of the Stromal Vascular Fraction From Aged Mouse I... |
+| 2026 Dec 29 | Neural commitment reveals noncoding-biased R-loop remodeling in C9orf72-associated amyotrophic lateral sclerosis. | The Journal of biological chemistry | [43254272](https://pubmed.ncbi.nlm.nih.gov/43254272/) | Neural commitment reveals noncoding-biased R-loop remodeling... |
+| 2026 Dec 29 | Clonal Dynamics of Hematopoietic Stem Cells after Transplantation: Tracing Technologies, Mechanisms and Clinical Prospects. | Experimental hematology | [43254251](https://pubmed.ncbi.nlm.nih.gov/43254251/) | Clonal Dynamics of Hematopoietic Stem Cells after Transplant... |
+| 2026 Dec 29 | Platelet SGLT2 Inhibition Modulates Platelet-Neutrophil Crosstalk in T2DM. | Seminars in thrombosis and hemostasis | [43254047](https://pubmed.ncbi.nlm.nih.gov/43254047/) | Platelet SGLT2 Inhibition Modulates Platelet-Neutrophil Cros... |
+| 2026 Dec 29 | Ultra-deep chemoproteomics reveals the transglutaminase-mediated polyaminylome and selective labeling of polyQ proteins. | Cell chemical biology | [43254035](https://pubmed.ncbi.nlm.nih.gov/43254035/) | Ultra-deep chemoproteomics reveals the transglutaminase-medi... |
+| 2026 Dec 29 | Circadian dysregulation of myeloid cells drives subretinal macrophage accumulation in age-related macular degeneration. | Immunity | [43254032](https://pubmed.ncbi.nlm.nih.gov/43254032/) | Circadian dysregulation of myeloid cells drives subretinal m... |
 
 ### NAD+ 与线粒体
 
-| 日期 | 标题 | 期刊 | PMID | 关键发现 |
-|------|------|------|------|---------|
-| 2026 | Microbiota-mitochondria crosstalk in osteoarthritis: metabolite-mediated regulation of chondrocyte epigenetics and bioenergetics. | Frontiers in endocrinology | [43246309](https://pubmed.ncbi.nlm.nih.gov/43246309/) | Microbiota-mitochondria crosstalk in osteoarthritis: metabol... |
-| 2026 Dec 24 | Metformin alleviates placental senescence to prevent early-onset preeclampsia involving the NAMPT-NAD(+)-SIRT1 axis. | Placenta | [43242845](https://pubmed.ncbi.nlm.nih.gov/43242845/) | Metformin alleviates placental senescence to prevent early-o... |
-| 2026 Dec 9 | Glutamine Alleviates Hydrogen Peroxide-Induced Apoptosis in IPEC-J2 Cells by Inhibiting YAP Phosphorylation. | Cells | [43238144](https://pubmed.ncbi.nlm.nih.gov/43238144/) | Glutamine Alleviates Hydrogen Peroxide-Induced Apoptosis in ... |
-| 2026 Dec 18 | Effects of Nicotinamide Mononucleotide on Osteogenic Differentiation and Mineralization of Bone Marrow Stromal Cells from Senescence-Accelerated Mouse Prone 6. | Dentistry journal | [43237749](https://pubmed.ncbi.nlm.nih.gov/43237749/) | Effects of Nicotinamide Mononucleotide on Osteogenic Differe... |
-| 2026 | Mechanisms underlying the transition from acute kidney injury to chronic kidney disease: pathogenesis and therapeutic opportunities. | Frontiers in physiology | [43236500](https://pubmed.ncbi.nlm.nih.gov/43236500/) | Mechanisms underlying the transition from acute kidney injur... |
+*暂无最新文献*
+
 
 ### 尿石素 A 与线粒体自噬
 
@@ -43,11 +38,8 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ### 亚精胺与自噬
 
-| 日期 | 标题 | 期刊 | PMID | 关键发现 |
-|------|------|------|------|---------|
-| 2026 Dec 24 | Spermidine increases thymic cellularity and improves anti-CD45RB/anti-CD40L-induced islet allograft survival in aged mice. | American journal of transplantation : official journal of the American Society of Transplantation and the American Society of Transplant Surgeons | [43240864](https://pubmed.ncbi.nlm.nih.gov/43240864/) | Spermidine increases thymic cellularity and improves anti-CD... |
-| 2026 Dec 10 | TFEB Modulators in the Regulation of Autophagy and Their Physiological Functions. | Cells | [43238151](https://pubmed.ncbi.nlm.nih.gov/43238151/) | TFEB Modulators in the Regulation of Autophagy and Their Phy... |
-| 2026 Dec | Compartmentalized Spermidine Dynamics in Immune Aging. | European journal of immunology | [43182886](https://pubmed.ncbi.nlm.nih.gov/43182886/) | Compartmentalized Spermidine Dynamics in Immune Aging. |
+*暂无最新文献*
+
 
 ---
 
@@ -61,4 +53,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-29 | 自动生成*
+*最后更新：2026-12-30 | 自动生成*
