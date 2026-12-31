@@ -5,7 +5,7 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 # 近一个月研究进展
 
-> **更新时间**：2026-12-30 | **数据来源**：PubMed 自动检索
+> **更新时间**：2026-12-31 | **数据来源**：PubMed 自动检索
 
 ---
 
@@ -15,16 +15,21 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 | 日期 | 标题 | 期刊 | PMID | 关键发现 |
 |------|------|------|------|---------|
-| 2026 Dec 29 | Neural commitment reveals noncoding-biased R-loop remodeling in C9orf72-associated amyotrophic lateral sclerosis. | The Journal of biological chemistry | [43254272](https://pubmed.ncbi.nlm.nih.gov/43254272/) | Neural commitment reveals noncoding-biased R-loop remodeling... |
-| 2026 Dec 29 | Clonal Dynamics of Hematopoietic Stem Cells after Transplantation: Tracing Technologies, Mechanisms and Clinical Prospects. | Experimental hematology | [43254251](https://pubmed.ncbi.nlm.nih.gov/43254251/) | Clonal Dynamics of Hematopoietic Stem Cells after Transplant... |
-| 2026 Dec 29 | Platelet SGLT2 Inhibition Modulates Platelet-Neutrophil Crosstalk in T2DM. | Seminars in thrombosis and hemostasis | [43254047](https://pubmed.ncbi.nlm.nih.gov/43254047/) | Platelet SGLT2 Inhibition Modulates Platelet-Neutrophil Cros... |
-| 2026 Dec 29 | Ultra-deep chemoproteomics reveals the transglutaminase-mediated polyaminylome and selective labeling of polyQ proteins. | Cell chemical biology | [43254035](https://pubmed.ncbi.nlm.nih.gov/43254035/) | Ultra-deep chemoproteomics reveals the transglutaminase-medi... |
-| 2026 Dec 29 | Circadian dysregulation of myeloid cells drives subretinal macrophage accumulation in age-related macular degeneration. | Immunity | [43254032](https://pubmed.ncbi.nlm.nih.gov/43254032/) | Circadian dysregulation of myeloid cells drives subretinal m... |
+| 2026 Dec 30 | Biomimetic supramolecular PDRN-HA-amino acid nanoparticles for targeted transdermal basement membrane anti-aging. | International journal of biological macromolecules | [43258864](https://pubmed.ncbi.nlm.nih.gov/43258864/) | Biomimetic supramolecular PDRN-HA-amino acid nanoparticles f... |
+| 2026 Dec 30 | Protein post-translational modification in diabetic kidney disease: Recent advances and future perspectives. | Journal of advanced research | [43258827](https://pubmed.ncbi.nlm.nih.gov/43258827/) | Protein post-translational modification in diabetic kidney d... |
+| 2026 Dec 30 | Mitochondrial Respiration and Redox Status Predict Subcortical Brain Iron and Its Relation to Motor Function in Aging Adults with HIV. | Free radical biology & medicine | [43258703](https://pubmed.ncbi.nlm.nih.gov/43258703/) | Mitochondrial Respiration and Redox Status Predict Subcortic... |
+| 2026 Dec 30 | Immune-based classification of limited-stage Small Cell Lung Cancer identifies a patient subgroup with Tertiary Lymphoid Structures and better prognosis. | Journal of thoracic oncology : official publication of the International Association for the Study of Lung Cancer | [43258688](https://pubmed.ncbi.nlm.nih.gov/43258688/) | Immune-based classification of limited-stage Small Cell Lung... |
+| 2026 Dec 30 | Sex-specific effects of the dietary polyphenol rosmarinic acid on brain hormonal and metabolic signalling and redox homeostasis in aged mice fed a Western Diet. | Clinical nutrition ESPEN | [43258660](https://pubmed.ncbi.nlm.nih.gov/43258660/) | Sex-specific effects of the dietary polyphenol rosmarinic ac... |
 
 ### NAD+ 与线粒体
 
-*暂无最新文献*
-
+| 日期 | 标题 | 期刊 | PMID | 关键发现 |
+|------|------|------|------|---------|
+| 2026 Dec 28 | Identification of SLC15A2/PepT2 as a membrane transporter for NAD(+) cellular entry. | Molecular cell | [43250681](https://pubmed.ncbi.nlm.nih.gov/43250681/) | Identification of SLC15A2/PepT2 as a membrane transporter fo... |
+| 2026 | Microbiota-mitochondria crosstalk in osteoarthritis: metabolite-mediated regulation of chondrocyte epigenetics and bioenergetics. | Frontiers in endocrinology | [43246309](https://pubmed.ncbi.nlm.nih.gov/43246309/) | Microbiota-mitochondria crosstalk in osteoarthritis: metabol... |
+| 2026 Dec 24 | Metformin alleviates placental senescence to prevent early-onset preeclampsia involving the NAMPT-NAD(+)-SIRT1 axis. | Placenta | [43242845](https://pubmed.ncbi.nlm.nih.gov/43242845/) | Metformin alleviates placental senescence to prevent early-o... |
+| 2026 Dec 9 | Glutamine Alleviates Hydrogen Peroxide-Induced Apoptosis in IPEC-J2 Cells by Inhibiting YAP Phosphorylation. | Cells | [43238144](https://pubmed.ncbi.nlm.nih.gov/43238144/) | Glutamine Alleviates Hydrogen Peroxide-Induced Apoptosis in ... |
+| 2026 Dec 18 | Effects of Nicotinamide Mononucleotide on Osteogenic Differentiation and Mineralization of Bone Marrow Stromal Cells from Senescence-Accelerated Mouse Prone 6. | Dentistry journal | [43237749](https://pubmed.ncbi.nlm.nih.gov/43237749/) | Effects of Nicotinamide Mononucleotide on Osteogenic Differe... |
 
 ### 尿石素 A 与线粒体自噬
 
@@ -38,8 +43,11 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ### 亚精胺与自噬
 
-*暂无最新文献*
-
+| 日期 | 标题 | 期刊 | PMID | 关键发现 |
+|------|------|------|------|---------|
+| 2026 Dec 28 | Natural polyamines in biomaterial engineering: From endogenous molecules to bioactive building blocks. | Biomaterials advances | [43250501](https://pubmed.ncbi.nlm.nih.gov/43250501/) | Natural polyamines in biomaterial engineering: From endogeno... |
+| 2026 Dec 24 | Spermidine increases thymic cellularity and improves anti-CD45RB/anti-CD40L-induced islet allograft survival in aged mice. | American journal of transplantation : official journal of the American Society of Transplantation and the American Society of Transplant Surgeons | [43240864](https://pubmed.ncbi.nlm.nih.gov/43240864/) | Spermidine increases thymic cellularity and improves anti-CD... |
+| 2026 Dec 10 | TFEB Modulators in the Regulation of Autophagy and Their Physiological Functions. | Cells | [43238151](https://pubmed.ncbi.nlm.nih.gov/43238151/) | TFEB Modulators in the Regulation of Autophagy and Their Phy... |
 
 ---
 
@@ -53,4 +61,4 @@ description: "按研究主题分类展示最近一个月的抗衰老研究进展
 
 ---
 
-*最后更新：2026-12-30 | 自动生成*
+*最后更新：2026-12-31 | 自动生成*
