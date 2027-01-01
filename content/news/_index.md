@@ -11,6 +11,7 @@ description: "每日自动生成的抗衰老研究精选"
 
 ## 最新快讯
 
+- [2027-01-01](/antiaging-knowledge-base/news/daily-digest-2027-01-01/)
 - [2026-12-31](/antiaging-knowledge-base/news/daily-digest-2026-12-31/)
 - [2026-12-30](/antiaging-knowledge-base/news/daily-digest-2026-12-30/)
 - [2026-12-29](/antiaging-knowledge-base/news/daily-digest-2026-12-29/)
@@ -40,7 +41,6 @@ description: "每日自动生成的抗衰老研究精选"
 - [2026-12-05](/antiaging-knowledge-base/news/daily-digest-2026-12-05/)
 - [2026-12-04](/antiaging-knowledge-base/news/daily-digest-2026-12-04/)
 - [2026-12-03](/antiaging-knowledge-base/news/daily-digest-2026-12-03/)
-- [2026-12-02](/antiaging-knowledge-base/news/daily-digest-2026-12-02/)
 
 ---
 
@@ -56,4 +56,4 @@ AI 新闻官每日自动：
 
 ---
 
-*自动生成 · 最后更新：2026-12-31*
+*自动生成 · 最后更新：2027-01-01*
